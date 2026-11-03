@@ -7,13 +7,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
   :root {
-    --green:       #2D6A2D;
-    --green-mid:   #3D8B3D;
-    --green-light: #EAF3E0;
-    --green-pale:  #F4FAF0;
-    --yellow:      #F5C400;
-    --yellow-light:#FFFBE6;
-    --yellow-mid:  #E6B800;
+    --green:       #0D5540;
+    --green-mid:   #137D5E;
+    --green-light: #E2EBE8;
+    --green-pale:  #F0F5F4;
+    --yellow:      #FFE901;
+    --yellow-light:#FFFCE1;
+    --yellow-mid:  #A39500;
     --white:       #FFFFFF;
     --off-white:   #F8F8F6;
     --gray-1:      #F2F2EF;
@@ -36,14 +36,16 @@
   .header { background: var(--green); padding: 0; }
   .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; }
   .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-img { height: 56px; width: auto; display: block; border-radius: 6px; }
   .logo-badge { width: 44px; height: 44px; background: var(--yellow); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: var(--green); letter-spacing: -1px; }
   .header-title { color: var(--white); }
   .header-title h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
   .header-title p { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 2px; }
   .header-meta { text-align: right; color: rgba(255,255,255,0.8); font-size: 12px; }
   .header-meta strong { color: var(--yellow); font-size: 13px; display: block; }
-  .data-notice { background: var(--yellow); padding: 7px 28px; font-size: 12px; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: 8px; }
-  .data-notice span { font-weight: 400; color: #5a4a00; }
+  .data-notice { background: var(--green-mid); padding: 7px 28px; font-size: 12px; font-weight: 600; color: var(--white); display: flex; align-items: center; gap: 8px; }
+  .data-notice span { font-weight: 400; color: rgba(255,255,255,0.92); }
+  .data-notice strong { color: var(--yellow); }
 
   /* ── NAV TABS ── */
   .nav { background: var(--white); border-bottom: 2px solid var(--gray-2); padding: 0 28px; display: flex; gap: 0; }
@@ -196,16 +198,16 @@
   .tier-tag { display: inline-block; font-size: 9px; font-weight: 700;
     padding: 1px 6px; border-radius: 3px; margin-left: 5px; vertical-align: middle;
     letter-spacing: .04em; text-transform: uppercase; }
-  .tier-top20    { background: #EAF3DE; color: #2D6A2D; border: 1px solid #2D6A2D; }
+  .tier-top20    { background: #EAF3DE; color: #0D5540; border: 1px solid #0D5540; }
   .tier-bottom20 { background: #FCEBEB; color: #A32D2D; border: 1px solid #A32D2D; }
-  .tier-below-min { background: #FFF2CC; color: #7F6000; border: 1px solid #F5C400; }
+  .tier-below-min { background: #FFF2CC; color: #7F6000; border: 1px solid #FFE901; }
   .tier-move20   { background: #E8F4FD; color: #185FA5; border: 1px solid #378ADD; }
 
 
   .tier-yt-top    { background: #E3F0FB; color: #1A5490; border: 1px solid #2E7BC4; }
   .tier-yt-bottom { background: #F3E8FB; color: #6B2C8F; border: 1px solid #9B59B6; }
 
-  .tier-at-min   { background: #FFF2CC; color: #7F6000; border: 1px solid #F5C400; }
+  .tier-at-min   { background: #FFF2CC; color: #7F6000; border: 1px solid #FFE901; }
   .tier-below-min-red { background: #FCEBEB; color: #A32D2D; border: 1px solid #A32D2D; }
 
   .tier-new      { background: #E8F4FD; color: #185FA5; border: 1px solid #378ADD; }
@@ -231,13 +233,13 @@
   .step-metric { text-align: center; }
   .step-metric .metric-val { font-size: 14px; font-weight: 700; color: var(--green); }
   .step-metric .metric-change { font-size: 10px; color: var(--gray-3); margin-top: 1px; }
-  .step-metric .metric-change.positive { color: #2D6A2D; }
+  .step-metric .metric-change.positive { color: #0D5540; }
   .step-metric .metric-change.negative { color: #C0392B; }
   .step-metric .metric-label { font-size: 9px; text-transform: uppercase;
     letter-spacing: .05em; color: var(--gray-3); margin-bottom: 2px; }
   .removal-note { font-size: 10px; color: var(--gray-3); margin-top: 8px;
     font-style: italic; }
-  .below-min-note { background: #FFFBE6; border: 1px solid #F5C400;
+  .below-min-note { background: #FFFCE1; border: 1px solid #FFE901;
     border-radius: var(--radius); padding: 8px 12px; font-size: 11px;
     color: #7F6000; margin-top: 8px; }
   .no-removal-note { font-size: 11px; color: var(--gray-3); font-style: italic;
@@ -252,7 +254,7 @@
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%) translateY(-6px);
-    background: #1F4D1F;
+    background: #083A2C;
     color: #FFFFFF;
     padding: 8px 11px;
     border-radius: 6px;
@@ -265,7 +267,7 @@
     width: max-content;
     max-width: 260px;
     box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-    border-left: 3px solid #F5C400;
+    border-left: 3px solid #FFE901;
     opacity: 0;
     visibility: hidden;
     transition: opacity .12s ease, transform .12s ease;
@@ -280,7 +282,7 @@
     left: 50%;
     transform: translateX(-50%) translateY(2px);
     border: 6px solid transparent;
-    border-top-color: #1F4D1F;
+    border-top-color: #083A2C;
     opacity: 0;
     visibility: hidden;
     transition: opacity .12s ease;
@@ -310,7 +312,7 @@
 <div class="header">
   <div class="header-inner">
     <div class="logo-area">
-      <div class="logo-badge">M</div>
+      <img class="logo-img" src="data:image/png;base64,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" alt="McCoy's Building Supply">
       <div class="header-title">
         <h1>Fleet Utilization &amp; Right-Sizing Analysis</h1>
         <p>McCoy's Building Supply — Forklift Fleet</p>
@@ -327,8 +329,8 @@
 
 <nav class="nav">
   <button class="nav-btn active" onclick="showTab('overview')">Fleet Overview</button>
-  <button class="nav-btn" onclick="showTab('ron')" style="background:#1F4D1F;color:var(--yellow);font-weight:700">✓ Approved Removals</button>
-  <button class="nav-btn" onclick="showTab('round2')" style="background:#B58900;color:white;font-weight:700">◆ Round 2 Candidates</button>
+  <button class="nav-btn" onclick="showTab('ron')" style="background:var(--green);color:var(--yellow);font-weight:700">✓ Approved Removals</button>
+  <button class="nav-btn" onclick="showTab('round2')" style="background:var(--yellow);color:var(--green);font-weight:700">◆ Round 2 Candidates</button>
   <button class="nav-btn" onclick="showTab('regional')">Regional</button>
   <button class="nav-btn" onclick="showTab('storesop')">Store Detail - Operational View</button>
   <button class="nav-btn" onclick="showTab('assets')">Asset Detail</button>
@@ -342,10 +344,10 @@
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-label">Total Fleet</div><div class="kpi-value">412</div><div class="kpi-sub">store forklifts · <span style="color:var(--green);font-weight:600">▼26 right-sized</span> · <span style="color:var(--gray-3)">+4 New Caney growth</span></div></div>
     <div class="kpi"><div class="kpi-label">Fleet Avg HPD</div><div class="kpi-value">3.329</div><div class="kpi-sub">business day basis · store fleet</div></div>
-    <div class="kpi" style="border-left:3px solid #2D6A2D"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#2D6A2D">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
+    <div class="kpi" style="border-left:3px solid #0D5540"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#0D5540">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
     <div class="kpi dark"><div class="kpi-label">Annual Fleet Cost</div><div class="kpi-value" id="kpi-cost">$5.39M</div><div class="kpi-sub">flat rate basis</div></div>
     <div class="kpi dark"><div class="kpi-label">Lifetime Maint. Spend</div><div class="kpi-value">$8.68M</div><div class="kpi-sub">adjusted through October 31, 2026</div></div>
-    <div class="kpi yellow"><div class="kpi-label">Actionable Flagged Assets</div><div class="kpi-value">20</div><div class="kpi-sub">have viable operational path · 31 with no path</div></div>
+    <div class="kpi yellow"><div class="kpi-label">Actionable Flagged Assets</div><div class="kpi-value">20</div><div class="kpi-sub">have viable operational path · 29 with no path</div></div>
     <div class="kpi red"><div class="kpi-label">Stores Below Company Avg HPD</div><div class="kpi-value" id="kpi-flagged">48</div><div class="kpi-sub">below fleet avg of 3.33</div></div>
     </div>
 
@@ -355,9 +357,8 @@
       <div class="big-num">$266,332</div>
       <p>20 recommendations · $175,562 firm + $90,770 potential</p>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;line-height:1.5">
-        <strong style="color:#7FE49B">$323,742 realized</strong> via 26 removed units<br>
-        <strong style="color:#FFD27F">no pending</strong> — all approved removals complete
-      </div>
+        <strong style="color:#83DFC4">$323,742 realized</strong> via 26 removed units<br>
+        <strong style="color:#FFD27F">1 pending sale</strong> (#381067)</div>
     </div>
     <div class="savings-divider"></div>
     <div>
@@ -371,8 +372,8 @@
       <div class="big-num">3.329 hrs</div>
       <p>store fleet avg · business day basis</p>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;line-height:1.5">
-        <strong style="color:#7FE49B">▲0.175 from right-sizing</strong><br>
-        <span style="color:rgba(255,255,255,0.85)">pre-disposal: 3.170 · workload preserved across 23 fewer units</span>
+        <strong style="color:#83DFC4">▲0.198 from right-sizing</strong><br>
+        <span style="color:rgba(255,255,255,0.85)">pre-disposal: 3.131 · workload preserved across 26 fewer units</span>
       </div>
     </div>
     <div class="savings-divider"></div>
@@ -387,8 +388,8 @@
       <div class="big-num">9.08</div>
       <p>yard tickets per unit per business day</p>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;line-height:1.5">
-        <strong style="color:#7FE49B">▲0.5 from right-sizing</strong><br>
-        <span style="color:rgba(255,255,255,0.85)">pre-disposal: 8.94 · workload preserved across 23 fewer units</span>
+        <strong style="color:#83DFC4">▲0.54 from right-sizing</strong><br>
+        <span style="color:rgba(255,255,255,0.85)">pre-disposal: 8.54 · workload preserved across 26 fewer units</span>
       </div>
     </div>
     <div class="savings-divider"></div>
@@ -397,13 +398,13 @@
       <div class="big-num" style="color:#FFD27F">12.76</div>
       <p>best-utilized stores · +40.5% vs fleet avg</p>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.25);font-size:12px;line-height:1.5">
-        <strong style="color:#7FE49B">Ranked by HPD</strong><br>
+        <strong style="color:#83DFC4">Ranked by HPD</strong><br>
         <span style="color:rgba(255,255,255,0.85)">shows how the highest-utilized stores also handle more tickets per unit</span>
       </div>
     </div>
   </div>
 
-  <div class="card" id="hpd-trend-card"><div class="card-title">Store Fleet HPD Trend — Right-Sizing Impact Over Time</div><div style="padding:12px 16px"><div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:8px;font-size:12px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:24px;height:3px;background:#2D6A2D;display:inline-block"></span> <strong>Actual store fleet avg HPD</strong> (measured)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:24px;height:0;border-top:2px dashed #999;display:inline-block"></span> <strong>Implied HPD if no right-sizing</strong> (workload / larger fleet)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#2D6A2D;opacity:0.15;display:inline-block"></span> <strong>Cumulative lift</strong> preserved</span></div><svg viewBox="0 0 720 280" style="width:100%;height:auto;max-height:340px" xmlns="http://www.w3.org/2000/svg"><g stroke="#E8E8E8" stroke-width="1"><line x1="60" y1="220.0" x2="700" y2="220.0"/><line x1="60" y1="196.3" x2="700" y2="196.3"/><line x1="60" y1="172.5" x2="700" y2="172.5"/><line x1="60" y1="148.8" x2="700" y2="148.8"/><line x1="60" y1="125.0" x2="700" y2="125.0"/><line x1="60" y1="101.2" x2="700" y2="101.2"/><line x1="60" y1="77.5" x2="700" y2="77.5"/><line x1="60" y1="53.7" x2="700" y2="53.7"/><line x1="60" y1="30.0" x2="700" y2="30.0"/></g><g font-size="10" fill="#666" text-anchor="end"><text x="54" y="223.0">3.00</text><text x="54" y="199.3">3.05</text><text x="54" y="175.5">3.10</text><text x="54" y="151.8">3.15</text><text x="54" y="128.0">3.20</text><text x="54" y="104.2">3.25</text><text x="54" y="80.5">3.30</text><text x="54" y="56.7">3.35</text><text x="54" y="33.0">3.40</text></g><text x="15" y="125" text-anchor="middle" font-size="10" fill="#666" transform="rotate(-90 15 125)">Store Avg HPD</text><path d="M 60.0,75.6 L 220.0,81.3 L 380.0,60.9 L 540.0,59.4 L 700.0,63.7 L 700.0,157.8 L 540.0,146.4 L 380.0,139.2 L 220.0,171.6 L 60.0,75.6 Z" fill="#2D6A2D" fill-opacity="0.15"/><path d="M 60.0,75.6 L 220.0,171.6 L 380.0,139.2 L 540.0,146.4 L 700.0,157.8" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/><path d="M 60.0,75.6 L 220.0,81.3 L 380.0,60.9 L 540.0,59.4 L 700.0,63.7" fill="none" stroke="#2D6A2D" stroke-width="3"/><circle cx="60.0" cy="75.6" r="4" fill="#2D6A2D"/><text x="60.0" y="67.6" text-anchor="middle" font-size="12" font-weight="bold" fill="#2D6A2D">3.304</text><text x="60.0" y="248" text-anchor="middle" font-size="11" fill="#333">Apr 2026</text><text x="60.0" y="264" text-anchor="middle" font-size="9" fill="#999">0 disposed</text><circle cx="220.0" cy="81.3" r="4" fill="#2D6A2D"/><text x="220.0" y="73.3" text-anchor="middle" font-size="12" font-weight="bold" fill="#2D6A2D">3.292</text><circle cx="220.0" cy="171.6" r="4" fill="#999"/><text x="220.0" y="185.6" text-anchor="middle" font-size="11" fill="#666">3.102</text><text x="220.0" y="129.4" text-anchor="middle" font-size="10" fill="#2D6A2D">▲0.190</text><text x="220.0" y="248" text-anchor="middle" font-size="11" fill="#333">Jun 2026</text><text x="220.0" y="264" text-anchor="middle" font-size="9" fill="#999">Ron removals rolling out</text><circle cx="380.0" cy="60.9" r="4" fill="#2D6A2D"/><text x="380.0" y="52.9" text-anchor="middle" font-size="12" font-weight="bold" fill="#2D6A2D">3.335</text><circle cx="380.0" cy="139.2" r="4" fill="#999"/><text x="380.0" y="153.2" text-anchor="middle" font-size="11" fill="#666">3.170</text><text x="380.0" y="103.1" text-anchor="middle" font-size="10" fill="#2D6A2D">▲0.165</text><text x="380.0" y="248" text-anchor="middle" font-size="11" fill="#333">Aug 2026</text><text x="380.0" y="264" text-anchor="middle" font-size="9" fill="#999">23 disposed</text><circle cx="540.0" cy="59.4" r="4" fill="#2D6A2D"/><text x="540.0" y="51.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#2D6A2D">3.338</text><circle cx="540.0" cy="146.4" r="4" fill="#999"/><text x="540.0" y="160.4" text-anchor="middle" font-size="11" fill="#666">3.155</text><text x="540.0" y="105.9" text-anchor="middle" font-size="10" fill="#2D6A2D">▲0.183</text><text x="540.0" y="248" text-anchor="middle" font-size="11" fill="#333">Sep 2026</text><text x="540.0" y="264" text-anchor="middle" font-size="9" fill="#999">24 removed</text><circle cx="700.0" cy="63.7" r="4" fill="#2D6A2D"/><text x="692.0" y="55.7" text-anchor="end" font-size="12" font-weight="bold" fill="#2D6A2D">3.329</text><circle cx="700.0" cy="157.8" r="4" fill="#999"/><text x="692.0" y="171.8" text-anchor="end" font-size="11" fill="#666">3.131</text><text x="700.0" y="113.7" text-anchor="middle" font-size="10" fill="#2D6A2D">▲0.198</text><text x="700.0" y="248" text-anchor="middle" font-size="11" fill="#333">Oct 2026</text><text x="700.0" y="264" text-anchor="middle" font-size="9" fill="#999">26 removed</text></svg><div style="margin-top:8px;padding:10px 14px;background:#F4F9F0;border-left:3px solid #2D6A2D;font-size:12px;line-height:1.5;color:#333"><strong>Story:</strong> Fleet HPD moved from April (3.304) to October (3.329) — while without right-sizing, the same workload spread across the original 438-unit fleet would have driven per-unit HPD down to <strong>3.131</strong>. Right-sizing has preserved <strong style="color:#2D6A2D">▲0.198 HPD</strong> of utilization through <strong>26 cumulative units removed</strong> (23 disposed, 2 off the October roster, 1 pending sale). October also reflects corrected meter histories for eight units.</div></div></div>
+  <div class="card" id="hpd-trend-card"><div class="card-title">Store Fleet HPD Trend — Right-Sizing Impact Over Time</div><div style="padding:12px 16px"><div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:8px;font-size:12px"><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:24px;height:3px;background:#0D5540;display:inline-block"></span> <strong>Actual store fleet avg HPD</strong> (measured)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:24px;height:0;border-top:2px dashed #999;display:inline-block"></span> <strong>Implied HPD if no right-sizing</strong> (workload / larger fleet)</span><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;background:#0D5540;opacity:0.15;display:inline-block"></span> <strong>Cumulative lift</strong> preserved</span></div><svg viewBox="0 0 720 280" style="width:100%;height:auto;max-height:340px" xmlns="http://www.w3.org/2000/svg"><g stroke="#E8E8E8" stroke-width="1"><line x1="60" y1="220.0" x2="700" y2="220.0"/><line x1="60" y1="196.3" x2="700" y2="196.3"/><line x1="60" y1="172.5" x2="700" y2="172.5"/><line x1="60" y1="148.8" x2="700" y2="148.8"/><line x1="60" y1="125.0" x2="700" y2="125.0"/><line x1="60" y1="101.2" x2="700" y2="101.2"/><line x1="60" y1="77.5" x2="700" y2="77.5"/><line x1="60" y1="53.7" x2="700" y2="53.7"/><line x1="60" y1="30.0" x2="700" y2="30.0"/></g><g font-size="10" fill="#666" text-anchor="end"><text x="54" y="223.0">3.00</text><text x="54" y="199.3">3.05</text><text x="54" y="175.5">3.10</text><text x="54" y="151.8">3.15</text><text x="54" y="128.0">3.20</text><text x="54" y="104.2">3.25</text><text x="54" y="80.5">3.30</text><text x="54" y="56.7">3.35</text><text x="54" y="33.0">3.40</text></g><text x="15" y="125" text-anchor="middle" font-size="10" fill="#666" transform="rotate(-90 15 125)">Store Avg HPD</text><path d="M 60.0,75.6 L 220.0,81.3 L 380.0,60.9 L 540.0,59.4 L 700.0,63.7 L 700.0,157.8 L 540.0,146.4 L 380.0,139.2 L 220.0,171.6 L 60.0,75.6 Z" fill="#0D5540" fill-opacity="0.15"/><path d="M 60.0,75.6 L 220.0,171.6 L 380.0,139.2 L 540.0,146.4 L 700.0,157.8" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 4"/><path d="M 60.0,75.6 L 220.0,81.3 L 380.0,60.9 L 540.0,59.4 L 700.0,63.7" fill="none" stroke="#0D5540" stroke-width="3"/><circle cx="60.0" cy="75.6" r="4" fill="#0D5540"/><text x="60.0" y="67.6" text-anchor="middle" font-size="12" font-weight="bold" fill="#0D5540">3.304</text><text x="60.0" y="248" text-anchor="middle" font-size="11" fill="#333">Apr 2026</text><text x="60.0" y="264" text-anchor="middle" font-size="9" fill="#999">0 disposed</text><circle cx="220.0" cy="81.3" r="4" fill="#0D5540"/><text x="220.0" y="73.3" text-anchor="middle" font-size="12" font-weight="bold" fill="#0D5540">3.292</text><circle cx="220.0" cy="171.6" r="4" fill="#999"/><text x="220.0" y="185.6" text-anchor="middle" font-size="11" fill="#666">3.102</text><text x="220.0" y="129.4" text-anchor="middle" font-size="10" fill="#0D5540">▲0.190</text><text x="220.0" y="248" text-anchor="middle" font-size="11" fill="#333">Jun 2026</text><text x="220.0" y="264" text-anchor="middle" font-size="9" fill="#999">Ron removals rolling out</text><circle cx="380.0" cy="60.9" r="4" fill="#0D5540"/><text x="380.0" y="52.9" text-anchor="middle" font-size="12" font-weight="bold" fill="#0D5540">3.335</text><circle cx="380.0" cy="139.2" r="4" fill="#999"/><text x="380.0" y="153.2" text-anchor="middle" font-size="11" fill="#666">3.170</text><text x="380.0" y="103.1" text-anchor="middle" font-size="10" fill="#0D5540">▲0.165</text><text x="380.0" y="248" text-anchor="middle" font-size="11" fill="#333">Aug 2026</text><text x="380.0" y="264" text-anchor="middle" font-size="9" fill="#999">23 disposed</text><circle cx="540.0" cy="59.4" r="4" fill="#0D5540"/><text x="540.0" y="51.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#0D5540">3.338</text><circle cx="540.0" cy="146.4" r="4" fill="#999"/><text x="540.0" y="160.4" text-anchor="middle" font-size="11" fill="#666">3.155</text><text x="540.0" y="105.9" text-anchor="middle" font-size="10" fill="#0D5540">▲0.183</text><text x="540.0" y="248" text-anchor="middle" font-size="11" fill="#333">Sep 2026</text><text x="540.0" y="264" text-anchor="middle" font-size="9" fill="#999">24 removed</text><circle cx="700.0" cy="63.7" r="4" fill="#0D5540"/><text x="692.0" y="55.7" text-anchor="end" font-size="12" font-weight="bold" fill="#0D5540">3.329</text><circle cx="700.0" cy="157.8" r="4" fill="#999"/><text x="692.0" y="171.8" text-anchor="end" font-size="11" fill="#666">3.131</text><text x="700.0" y="113.7" text-anchor="middle" font-size="10" fill="#0D5540">▲0.198</text><text x="700.0" y="248" text-anchor="middle" font-size="11" fill="#333">Oct 2026</text><text x="700.0" y="264" text-anchor="middle" font-size="9" fill="#999">26 removed</text></svg><div style="margin-top:8px;padding:10px 14px;background:#F0F5F4;border-left:3px solid #0D5540;font-size:12px;line-height:1.5;color:#333"><strong>Story:</strong> Fleet HPD moved from April (3.304) to October (3.329) — while without right-sizing, the same workload spread across the original 438-unit fleet would have driven per-unit HPD down to <strong>3.131</strong>. Right-sizing has preserved <strong style="color:#0D5540">▲0.198 HPD</strong> of utilization through <strong>26 cumulative units removed</strong> (23 disposed, 2 off the October roster, 1 pending sale). October also reflects corrected meter histories for eight units.</div></div></div>
 
 
 
@@ -438,8 +439,8 @@
     <div class="two-col" style="margin-top:8px">
       <div>
         <div class="legend" style="margin-bottom:12px">
-          <span class="leg"><span class="leg-dot" style="background:#2D6A2D"></span>Company Owned</span>
-          <span class="leg"><span class="leg-dot" style="background:#F5C400"></span>Operating Lease (exit at any time)</span>
+          <span class="leg"><span class="leg-dot" style="background:#0D5540"></span>Company Owned</span>
+          <span class="leg"><span class="leg-dot" style="background:#FFE901"></span>Operating Lease (exit at any time)</span>
         </div>
         <div class="chart-wrap" style="height:200px">
           <canvas id="chartOwnership" role="img" aria-label="Ownership mix pie chart"></canvas>
@@ -455,17 +456,17 @@
 
 <!-- ══════════════════ STORES ══════════════════ -->
 <div id="panel-storesop" class="panel">
-  <div class="alert" style="background:#F4FAF0;border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px"><strong style="color:var(--green)">Operational view (flag-triggered):</strong> Every recommendation is driven by underutilization — a unit below 60% of fleet avg HPD (2.01) triggers action at its store. For each flag we evaluate: (1) in-store consolidation (remove older, higher-CPH unit and let the flagged unit absorb workload), (2) inter-store transfer (move flagged unit to a nearby non-flagged store and retire that store's older/costlier same-type unit), or (3) direct removal of the flagged unit if no better target exists. <strong>Conservative filter added:</strong> the store where the removal occurs must have overall avg HPD below fleet avg (3.35). This ensures we only right-size at stores that are demonstrably under-utilized as a whole. All recommendations respect the 2×(3K/4K/6K) + 1×(8K/10K) minimum fleet standard. Identifies <strong>13 firm removals</strong> ($175,562/yr, beyond 84-mo or Heli manufacturer) + <strong>5 potential reallocations</strong> ($78,676/yr, Toyota under 84mo) across <strong>20 below-avg stores</strong>. Heli units disposed directly regardless of age; Toyota under-84 units reallocated to replace aging fleet.</div>
+  <div class="alert" style="background:#F0F5F4;border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px"><strong style="color:var(--green)">Operational view (flag-triggered):</strong> Every recommendation is driven by underutilization — a unit below 60% of fleet avg HPD (2.01) triggers action at its store. For each flag we evaluate: (1) in-store consolidation (remove older, higher-CPH unit and let the flagged unit absorb workload), (2) inter-store transfer (move flagged unit to a nearby non-flagged store and retire that store's older/costlier same-type unit), or (3) direct removal of the flagged unit if no better target exists. <strong>Conservative filter added:</strong> the store where the removal occurs must have overall avg HPD below fleet avg (3.35). This ensures we only right-size at stores that are demonstrably under-utilized as a whole. All recommendations respect the 2×(3K/4K/6K) + 1×(8K/10K) minimum fleet standard. Identifies <strong>13 firm removals</strong> ($175,562/yr, beyond 84-mo or Heli manufacturer) + <strong>5 potential reallocations</strong> ($78,676/yr, Toyota under 84mo) across <strong>20 below-avg stores</strong>. Heli units disposed directly regardless of age; Toyota under-84 units reallocated to replace aging fleet.</div>
 
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-label">Store Locations</div><div class="kpi-value">86</div><div class="kpi-sub">incl. 355CD Central Delivery</div></div>
     <div class="kpi"><div class="kpi-label">Store Fleet</div><div class="kpi-value">412</div><div class="kpi-sub">active forklifts</div></div>
     <div class="kpi dark"><div class="kpi-label">Avg HPD Benchmark</div><div class="kpi-value">3.329</div><div class="kpi-sub">HPD · business day basis</div></div>
-    <div class="kpi" style="border-left:3px solid #2D6A2D"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#2D6A2D">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
+    <div class="kpi" style="border-left:3px solid #0D5540"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#0D5540">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
     <div class="kpi dark"><div class="kpi-label">Avg Yard Tickets / Unit / Day</div><div class="kpi-value">9.08</div><div class="kpi-sub">yard sales requiring forklift</div></div>
-    <div class="kpi" style="border-left:3px solid #2D6A2D"><div class="kpi-label">Top 20 Stores Avg YT/Unit/Day</div><div class="kpi-value" style="color:#2D6A2D">12.76</div><div class="kpi-sub">best-utilized stores · +40.5% vs fleet avg</div></div>
+    <div class="kpi" style="border-left:3px solid #0D5540"><div class="kpi-label">Top 20 Stores Avg YT/Unit/Day</div><div class="kpi-value" style="color:#0D5540">12.76</div><div class="kpi-sub">best-utilized stores · +40.5% vs fleet avg</div></div>
     <div class="kpi dark"><div class="kpi-label">Avg Cost / Hour</div><div class="kpi-value">$5.58</div><div class="kpi-sub">lifetime maintenance basis</div></div>
-    <div class="kpi red"><div class="kpi-label">Actionable Flagged Assets</div><div class="kpi-value">20</div><div class="kpi-sub">have viable operational path · 31 with no path</div></div>
+    <div class="kpi red"><div class="kpi-label">Actionable Flagged Assets</div><div class="kpi-value">20</div><div class="kpi-sub">have viable operational path · 29 with no path</div></div>
   </div>
 
   <div class="alert alert-green"><strong>Current data:</strong> Hour meter readings projected to <strong>October 31, 2026</strong> using each asset's lifetime monthly run rate, with DVIR data validated by three rules (backward moves, impossible daily gains, absolute sanity check against age) and cross-checked against the projected baseline (±20% tolerance before falling back to formula projection). Lifetime maintenance spend pre-2026 baseline plus all 2026 invoices from the January–October file, current through <strong>October 31, 2026</strong>.</div>
@@ -562,7 +563,7 @@
   <div class="kpi-grid">
     <div class="kpi"><div class="kpi-label">Regions</div><div class="kpi-value">8</div><div class="kpi-sub">store regions</div></div>
     <div class="kpi dark"><div class="kpi-label">Store Avg HPD</div><div class="kpi-value">3.329</div><div class="kpi-sub">business day basis</div></div>
-    <div class="kpi" style="border-left:3px solid #2D6A2D"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#2D6A2D">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
+    <div class="kpi" style="border-left:3px solid #0D5540"><div class="kpi-label">Top 20 Stores Avg HPD</div><div class="kpi-value" style="color:#0D5540">4.16</div><div class="kpi-sub">best-utilized stores · +24.9% vs fleet avg</div></div>
     <div class="kpi dark"><div class="kpi-label">Avg Maint. Cost / Hr</div><div class="kpi-value">$5.58</div><div class="kpi-sub">store fleet average</div></div>
     <div class="kpi red"><div class="kpi-label">Stores Below Fleet Avg HPD</div><div class="kpi-value" id="reg-flagged-kpi">48</div><div class="kpi-sub">below 3.33</div></div>
     <div class="kpi dark"><div class="kpi-label">Total Store Fleet Cost</div><div class="kpi-value" id="reg-cost-kpi">$5.39M</div><div class="kpi-sub">annual flat rate</div></div>
@@ -655,7 +656,7 @@
 
   <div class="section-hdr"><h2>Ron's Approved Removals</h2></div>
 
-  <div class="alert" style="background:linear-gradient(90deg,#F4FAF0 0%,#FFFBE6 100%);border-left:4px solid var(--green);padding:14px 18px;margin-bottom:18px">
+  <div class="alert" style="background:linear-gradient(90deg,#F0F5F4 0%,#FFFCE1 100%);border-left:4px solid var(--green);padding:14px 18px;margin-bottom:18px">
     <strong style="color:var(--green);font-size:14px">APPROVED FOR REMOVAL</strong>
     <p style="margin:8px 0 0 0;font-size:13px;line-height:1.6;color:var(--dark)">
       Following Ron's review, <strong>26 forklifts</strong> have been removed across <strong>6 regions</strong>, generating <strong style="color:var(--green)">$323,742/yr in P&amp;L savings</strong>. <strong>23 disposed</strong> (Round 1) · <strong>2 off the 10/31 roster</strong> · <strong>1 pending sale</strong>.
@@ -746,26 +747,26 @@
 <!-- ══════════════════ ROUND 2 CANDIDATES ══════════════════ -->
 <div id="panel-round2" class="panel">
   <div class="section-hdr"><h2>Round 2 Removal Candidates — Operational View</h2></div>
-  <div class="alert" style="background:#F4FAF0;border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px">
+  <div class="alert" style="background:#F0F5F4;border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px">
     <strong style="color:var(--green)">Methodology (multi-filter):</strong> (1) Unit HPD &lt; 60% fleet avg triggers action. (2) Removal store must have overall avg HPD below fleet avg (3.33). (3) <strong>Lifecycle rule</strong>: Toyota units under 84 months are candidates for reallocation to stores with aging fleet — <strong>Heli manufacturer units are exempt</strong>.
-    <br><strong style="color:#2D6A2D">Data refreshed:</strong> 54 days of DVIR through 10/31 · Spend through 10/31 (Jan–Oct file) · Fleet Avg CPH $5.58 · Realized: 26 units
+    <br><strong style="color:#0D5540">Data refreshed:</strong> 54 days of DVIR through 10/31 · Spend through 10/31 (Jan–Oct file) · Fleet Avg CPH $5.58 · Realized: 26 units
   </div>
-  <div style="background:#FBFBFB;border:1px solid #E5E5E5;border-radius:4px;padding:12px 16px;margin-bottom:14px"><div style="font-weight:600;color:#305496;margin-bottom:8px;font-size:13px">Movement Types</div><table style="font-size:12px;line-height:1.5;border-collapse:collapse"><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td>The flagged unit <strong>stays put</strong> — a different (older or higher-cost) unit at the same store gets terminated instead.</td></tr><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#FFF8E1;color:#7F6000;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Transfer</span></td><td>The flagged unit <strong>moves</strong> to a different store in the same region, replacing a unit terminated there.</td></tr><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td>The flagged unit <strong>is</strong> the best removal candidate — terminated in place, no substitution.</td></tr></table></div>
+  <div style="background:#FBFBFB;border:1px solid #E5E5E5;border-radius:4px;padding:12px 16px;margin-bottom:14px"><div style="font-weight:600;color:#305496;margin-bottom:8px;font-size:13px">Movement Types</div><table style="font-size:12px;line-height:1.5;border-collapse:collapse"><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td>The flagged unit <strong>stays put</strong> — a different (older or higher-cost) unit at the same store gets terminated instead.</td></tr><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#FFF8E1;color:#7F6000;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Transfer</span></td><td>The flagged unit <strong>moves</strong> to a different store in the same region, replacing a unit terminated there.</td></tr><tr><td style="padding:3px 12px 3px 0;vertical-align:top"><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td>The flagged unit <strong>is</strong> the best removal candidate — terminated in place, no substitution.</td></tr></table></div>
   <div class="kpi-grid">
     <div class="kpi" style="border-left:3px solid var(--green)"><div class="kpi-label">Firm Removals</div><div class="kpi-value" style="color:var(--green)">13</div><div class="kpi-sub">$175,562/yr · beyond 84mo or Heli</div></div>
     <div class="kpi yellow"><div class="kpi-label">Potential Reallocations</div><div class="kpi-value">7</div><div class="kpi-sub">$90,770/yr · Toyota under 84mo</div></div>
     <div class="kpi dark"><div class="kpi-label">Combined Potential</div><div class="kpi-value">$266,332</div><div class="kpi-sub">17 stores</div></div>
-    <div class="kpi"><div class="kpi-label">Heli Direct Disposals</div><div class="kpi-value" style="color:#B58900">10</div><div class="kpi-sub">manufacturer-exempt from lifecycle</div></div>
+    <div class="kpi"><div class="kpi-label">Heli Direct Disposals</div><div class="kpi-value" style="color:#A39500">10</div><div class="kpi-sub">manufacturer-exempt from lifecycle</div></div>
     <div class="kpi"><div class="kpi-label">Beyond 84mo</div><div class="kpi-value">3</div><div class="kpi-sub">standard end-of-life</div></div>
   </div>
   <div class="section-hdr" style="margin-top:18px"><h2>Regional Summary</h2></div>
-  <div class="table-wrap"><table><thead><tr><th>Region</th><th class="num">Stores</th><th class="num">Firm Savings</th><th class="num">Potential Savings</th><th class="num">Total</th></tr></thead><tbody><tr><td><strong>Region 01</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$39,338</strong></td><td class="num"><strong style="color:#B58900">$0</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 02</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td class="num"><strong style="color:#B58900">$27,245</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 03</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td class="num"><strong style="color:#B58900">$0</strong></td><td class="num"><strong>$15,151</strong></td></tr><tr><td><strong>Region 04</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$30,302</strong></td><td class="num"><strong style="color:#B58900">$12,094</strong></td><td class="num"><strong>$42,396</strong></td></tr><tr><td><strong>Region 05</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td class="num"><strong style="color:#B58900">$0</strong></td><td class="num"><strong>$12,094</strong></td></tr><tr><td><strong>Region 06</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$0</strong></td><td class="num"><strong style="color:#B58900">$39,338</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 07</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$0</strong></td><td class="num"><strong style="color:#B58900">$12,094</strong></td><td class="num"><strong>$12,094</strong></td></tr><tr><td><strong>Region 08</strong></td><td class="num">4</td><td class="num"><strong style="color:var(--green)">$66,583</strong></td><td class="num"><strong style="color:#B58900">$0</strong></td><td class="num"><strong>$66,583</strong></td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Region</th><th class="num">Stores</th><th class="num">Firm Savings</th><th class="num">Potential Savings</th><th class="num">Total</th></tr></thead><tbody><tr><td><strong>Region 01</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$39,338</strong></td><td class="num"><strong style="color:#A39500">$0</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 02</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td class="num"><strong style="color:#A39500">$27,245</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 03</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td class="num"><strong style="color:#A39500">$0</strong></td><td class="num"><strong>$15,151</strong></td></tr><tr><td><strong>Region 04</strong></td><td class="num">3</td><td class="num"><strong style="color:var(--green)">$30,302</strong></td><td class="num"><strong style="color:#A39500">$12,094</strong></td><td class="num"><strong>$42,396</strong></td></tr><tr><td><strong>Region 05</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td class="num"><strong style="color:#A39500">$0</strong></td><td class="num"><strong>$12,094</strong></td></tr><tr><td><strong>Region 06</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$0</strong></td><td class="num"><strong style="color:#A39500">$39,338</strong></td><td class="num"><strong>$39,338</strong></td></tr><tr><td><strong>Region 07</strong></td><td class="num">1</td><td class="num"><strong style="color:var(--green)">$0</strong></td><td class="num"><strong style="color:#A39500">$12,094</strong></td><td class="num"><strong>$12,094</strong></td></tr><tr><td><strong>Region 08</strong></td><td class="num">4</td><td class="num"><strong style="color:var(--green)">$66,583</strong></td><td class="num"><strong style="color:#A39500">$0</strong></td><td class="num"><strong>$66,583</strong></td></tr></tbody></table></div>
   <div class="section-hdr" style="margin-top:20px"><h2>Firm Removals (13 · $175,562/yr)</h2></div>
   <p style="font-size:12px;color:#666;margin:0 0 10px 0">Units beyond 84 months OR Heli manufacturer. Ready for Ron approval.</p>
-  <div class="table-wrap"><table><thead><tr><th>Region</th><th>Type</th><th style="min-width:340px">Action</th><th>Unit Type</th><th>Mfg</th><th class="num">Age</th><th class="num">HPD</th><th class="num">CPH</th><th class="num">Lifecycle</th><th class="num">Annual Savings</th></tr></thead><tbody><tr><td>Region 01</td><td><span style="background:#FFF8E1;color:#7F6000;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Transfer</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#382019</strong> from 34 Bryan to 43 Huntsville; terminate <strong>#381008</strong> there</td><td>6K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">2.49</td><td class="num">$12.70</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 01</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#382060</strong> stays at 36 Lufkin; terminate older/higher-cost <strong>#381038</strong> at same store</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">0.98</td><td class="num">$10.11</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 01</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#378016</strong> at 61 Mt. Pleasant is itself the removal candidate — terminate directly</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">105mo</td><td class="num">1.22</td><td class="num">$11.88</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 02</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381085</strong> stays at 115 Midlothian; terminate older/higher-cost <strong>#378032</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">96mo</td><td class="num">1.48</td><td class="num">$13.98</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 03</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384106</strong> stays at 113 Montgomery; terminate older/higher-cost <strong>#381087</strong> at same store</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">57mo</td><td class="num">2.69</td><td class="num">$9.12</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 04</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381065</strong> at 13 Richwood is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">55mo</td><td class="num">1.83</td><td class="num">$15.93</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 04</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381076</strong> at 96 El Campo is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">54mo</td><td class="num">0.94</td><td class="num">$20.40</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 05</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384072</strong> stays at 97 Eagle Pass; terminate older/higher-cost <strong>#381013</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">2.43</td><td class="num">$11.93</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381041</strong> at 10 Belton is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">54mo</td><td class="num">0.81</td><td class="num">$7.57</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 08</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#383086</strong> stays at 55 Georgetown; terminate older/higher-cost <strong>#378034</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">100mo</td><td class="num">3.47</td><td class="num">$5.33</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381084</strong> at 74 Bee Cave is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">55mo</td><td class="num">0.72</td><td class="num">$10.27</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 08</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381062</strong> stays at 117 Liberty Hill; terminate older/higher-cost <strong>#381003</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">3.38</td><td class="num">$10.12</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381036</strong> at 117 Liberty Hill is itself the removal candidate — terminate directly</td><td>6K Yard Forklift</td><td><span style="background:#FFE599;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">1.40</td><td class="num">$10.46</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Region</th><th>Type</th><th style="min-width:340px">Action</th><th>Unit Type</th><th>Mfg</th><th class="num">Age</th><th class="num">HPD</th><th class="num">CPH</th><th class="num">Lifecycle</th><th class="num">Annual Savings</th></tr></thead><tbody><tr><td>Region 01</td><td><span style="background:#FFF8E1;color:#7F6000;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Transfer</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#382019</strong> from 34 Bryan to 43 Huntsville; terminate <strong>#381008</strong> there</td><td>6K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">2.49</td><td class="num">$12.70</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 01</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#382060</strong> stays at 36 Lufkin; terminate older/higher-cost <strong>#381038</strong> at same store</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">0.98</td><td class="num">$10.11</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 01</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#378016</strong> at 61 Mt. Pleasant is itself the removal candidate — terminate directly</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">105mo</td><td class="num">1.22</td><td class="num">$11.88</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 02</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381085</strong> stays at 115 Midlothian; terminate older/higher-cost <strong>#378032</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">96mo</td><td class="num">1.48</td><td class="num">$13.98</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 03</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384106</strong> stays at 113 Montgomery; terminate older/higher-cost <strong>#381087</strong> at same store</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">57mo</td><td class="num">2.69</td><td class="num">$9.12</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 04</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381065</strong> at 13 Richwood is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">55mo</td><td class="num">1.83</td><td class="num">$15.93</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 04</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381076</strong> at 96 El Campo is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">54mo</td><td class="num">0.94</td><td class="num">$20.40</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 05</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384072</strong> stays at 97 Eagle Pass; terminate older/higher-cost <strong>#381013</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">2.43</td><td class="num">$11.93</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381041</strong> at 10 Belton is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">54mo</td><td class="num">0.81</td><td class="num">$7.57</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 08</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#383086</strong> stays at 55 Georgetown; terminate older/higher-cost <strong>#378034</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#EEE;color:#555;padding:1px 5px;border-radius:3px;font-size:10px">Toyota</span></td><td class="num">100mo</td><td class="num">3.47</td><td class="num">$5.33</td><td class="num">≥84mo</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381084</strong> at 74 Bee Cave is itself the removal candidate — terminate directly</td><td>8K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">55mo</td><td class="num">0.72</td><td class="num">$10.27</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td></tr><tr><td>Region 08</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381062</strong> stays at 117 Liberty Hill; terminate older/higher-cost <strong>#381003</strong> at same store</td><td>6K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">3.38</td><td class="num">$10.12</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr><tr><td>Region 08</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#381036</strong> at 117 Liberty Hill is itself the removal candidate — terminate directly</td><td>6K Yard Forklift</td><td><span style="background:#FFF373;color:#7F6000;padding:1px 5px;border-radius:3px;font-size:10px;font-weight:600">Heli</span></td><td class="num">56mo</td><td class="num">1.40</td><td class="num">$10.46</td><td class="num">Heli</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td></tr></tbody></table></div>
   <div class="section-hdr" style="margin-top:20px"><h2>Potential Reallocations (7 · $90,770/yr)</h2></div>
   <p style="font-size:12px;color:#666;margin:0 0 10px 0">Toyota units under 84mo. Fleet team logistics review needed.</p>
-  <div class="table-wrap"><table><thead><tr><th>Region</th><th>Category</th><th style="min-width:400px">Action</th><th class="num">Annual Savings</th><th>Decision</th></tr></thead><tbody><tr><td>Region 02</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384025</strong> from 47 Waco to 116 Bay City; terminate aging <strong>#379013</strong> (87mo Owned) there</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 02</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384039</strong> from 83 Duncan to 63 Gainesville; terminate aging <strong>#378018</strong> (105mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 04</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384021</strong> from 40 Beeville to 20 Victoria; terminate aging <strong>#378004</strong> (105mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#383005</strong> at 119 Lubbock is Toyota under 84mo — Fleet team to reallocate manually</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384003</strong> from 119 Lubbock to 75 El Paso; terminate aging <strong>#379001</strong> (92mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384004</strong> at 119 Lubbock is Toyota under 84mo — Fleet team to reallocate manually</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 07</td><td><span style="background:#E8F5E9;color:#2D6A2D;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384014</strong> from 44 Kerrville to 111 Floresville; terminate aging <strong>#378013</strong> (103mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>Region</th><th>Category</th><th style="min-width:400px">Action</th><th class="num">Annual Savings</th><th>Decision</th></tr></thead><tbody><tr><td>Region 02</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384025</strong> from 47 Waco to 116 Bay City; terminate aging <strong>#379013</strong> (87mo Owned) there</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 02</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384039</strong> from 83 Duncan to 63 Gainesville; terminate aging <strong>#378018</strong> (105mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 04</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384021</strong> from 40 Beeville to 20 Victoria; terminate aging <strong>#378004</strong> (105mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#383005</strong> at 119 Lubbock is Toyota under 84mo — Fleet team to reallocate manually</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384003</strong> from 119 Lubbock to 75 El Paso; terminate aging <strong>#379001</strong> (92mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 06</td><td><span style="background:#FEF0F0;color:#B44;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Direct</span></td><td style="font-size:12px;line-height:1.4">Flagged <strong>#384004</strong> at 119 Lubbock is Toyota under 84mo — Fleet team to reallocate manually</td><td class="num"><strong style="color:var(--green)">$15,151</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr><tr><td>Region 07</td><td><span style="background:#E7EEEC;color:#0D5540;padding:2px 7px;border-radius:3px;font-size:11px;font-weight:600">Consolidation</span> <span style="font-size:10px;color:#666">Reallocation</span></td><td style="font-size:12px;line-height:1.4">Move flagged <strong>#384014</strong> from 44 Kerrville to 111 Floresville; terminate aging <strong>#378013</strong> (103mo Owned) there</td><td class="num"><strong style="color:var(--green)">$12,094</strong></td><td><select style="font-size:12px;padding:2px 6px"><option value="">—</option><option>Include</option><option>Exclude</option></select></td></tr></tbody></table></div>
 </div>
 
 
@@ -1850,30 +1851,30 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 4.01,
-    "proj_hpd": 4.01,
-    "cur_hpd_rank": 73,
-    "proj_hpd_rank": 73,
-    "cur_yt": 6.95,
-    "proj_yt": 6.95,
-    "cur_yt_rank": 14,
-    "proj_yt_rank": 14
+    "cur_hpd": 4.05,
+    "proj_hpd": 4.05,
+    "cur_hpd_rank": 75,
+    "proj_hpd_rank": 75,
+    "cur_yt": 6.69,
+    "proj_yt": 6.69,
+    "cur_yt_rank": 11,
+    "proj_yt_rank": 11
   },
   {
     "store": "39",
     "name": "Longview",
     "region": "Region 01",
-    "units_removed": 2,
-    "units_disposed": 2,
+    "units_removed": 3,
+    "units_disposed": 3,
     "units_pending": 0,
-    "cur_hpd": 4.61,
-    "proj_hpd": 4.61,
-    "cur_hpd_rank": 85,
-    "proj_hpd_rank": 85,
-    "cur_yt": 10.38,
-    "proj_yt": 10.38,
-    "cur_yt_rank": 57,
-    "proj_yt_rank": 57
+    "cur_hpd": 4.88,
+    "proj_hpd": 4.88,
+    "cur_hpd_rank": 86,
+    "proj_hpd_rank": 86,
+    "cur_yt": 11.36,
+    "proj_yt": 11.36,
+    "cur_yt_rank": 69,
+    "proj_yt_rank": 69
   },
   {
     "store": "49",
@@ -1882,30 +1883,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.41,
-    "proj_hpd": 3.41,
+    "cur_hpd": 3.3,
+    "proj_hpd": 3.3,
     "cur_hpd_rank": 48,
     "proj_hpd_rank": 48,
-    "cur_yt": 9.61,
-    "proj_yt": 9.61,
-    "cur_yt_rank": 45,
-    "proj_yt_rank": 45
-  },
-  {
-    "store": "52",
-    "name": "Cleburne",
-    "region": "Region 02",
-    "units_removed": 0,
-    "units_disposed": 0,
-    "units_pending": 0,
-    "cur_hpd": 4.3,
-    "proj_hpd": 4.3,
-    "cur_hpd_rank": 79,
-    "proj_hpd_rank": 79,
-    "cur_yt": 8.23,
-    "proj_yt": 8.23,
-    "cur_yt_rank": 31,
-    "proj_yt_rank": 31
+    "cur_yt": 9.68,
+    "proj_yt": 9.68,
+    "cur_yt_rank": 50,
+    "proj_yt_rank": 50
   },
   {
     "store": "1",
@@ -1914,14 +1899,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.03,
-    "proj_hpd": 3.03,
+    "cur_hpd": 3.06,
+    "proj_hpd": 3.06,
     "cur_hpd_rank": 38,
     "proj_hpd_rank": 38,
-    "cur_yt": 7.6,
-    "proj_yt": 7.6,
-    "cur_yt_rank": 23,
-    "proj_yt_rank": 23
+    "cur_yt": 7.33,
+    "proj_yt": 7.33,
+    "cur_yt_rank": 22,
+    "proj_yt_rank": 22
   },
   {
     "store": "4",
@@ -1930,30 +1915,30 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.65,
-    "proj_hpd": 3.65,
-    "cur_hpd_rank": 63,
-    "proj_hpd_rank": 63,
-    "cur_yt": 10.69,
-    "proj_yt": 10.69,
-    "cur_yt_rank": 61,
-    "proj_yt_rank": 61
+    "cur_hpd": 3.7,
+    "proj_hpd": 3.7,
+    "cur_hpd_rank": 65,
+    "proj_hpd_rank": 65,
+    "cur_yt": 10.5,
+    "proj_yt": 10.5,
+    "cur_yt_rank": 60,
+    "proj_yt_rank": 60
   },
   {
     "store": "24",
     "name": "Pasadena",
     "region": "Region 03",
-    "units_removed": 1,
+    "units_removed": 2,
     "units_disposed": 1,
-    "units_pending": 0,
-    "cur_hpd": 3.0,
-    "proj_hpd": 3.0,
-    "cur_hpd_rank": 35,
-    "proj_hpd_rank": 35,
-    "cur_yt": 8.03,
-    "proj_yt": 8.03,
-    "cur_yt_rank": 29,
-    "proj_yt_rank": 29
+    "units_pending": 1,
+    "cur_hpd": 3.38,
+    "proj_hpd": 3.38,
+    "cur_hpd_rank": 53,
+    "proj_hpd_rank": 53,
+    "cur_yt": 9.58,
+    "proj_yt": 9.58,
+    "cur_yt_rank": 48,
+    "proj_yt_rank": 48
   },
   {
     "store": "28",
@@ -1964,12 +1949,12 @@ const RON_STORE_IMPACTS = [
     "units_pending": 0,
     "cur_hpd": 4.36,
     "proj_hpd": 4.36,
-    "cur_hpd_rank": 83,
-    "proj_hpd_rank": 83,
-    "cur_yt": 10.66,
-    "proj_yt": 10.66,
-    "cur_yt_rank": 60,
-    "proj_yt_rank": 60
+    "cur_hpd_rank": 82,
+    "proj_hpd_rank": 82,
+    "cur_yt": 10.4,
+    "proj_yt": 10.4,
+    "cur_yt_rank": 59,
+    "proj_yt_rank": 59
   },
   {
     "store": "38",
@@ -1978,12 +1963,12 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 4.15,
-    "proj_hpd": 4.15,
-    "cur_hpd_rank": 75,
-    "proj_hpd_rank": 75,
-    "cur_yt": 11.05,
-    "proj_yt": 11.05,
+    "cur_hpd": 4.21,
+    "proj_hpd": 4.21,
+    "cur_hpd_rank": 79,
+    "proj_hpd_rank": 79,
+    "cur_yt": 10.91,
+    "proj_yt": 10.91,
     "cur_yt_rank": 64,
     "proj_yt_rank": 64
   },
@@ -1994,12 +1979,12 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.66,
-    "proj_hpd": 3.66,
-    "cur_hpd_rank": 66,
-    "proj_hpd_rank": 66,
-    "cur_yt": 13.89,
-    "proj_yt": 13.89,
+    "cur_hpd": 3.63,
+    "proj_hpd": 3.63,
+    "cur_hpd_rank": 60,
+    "proj_hpd_rank": 60,
+    "cur_yt": 13.26,
+    "proj_yt": 13.26,
     "cur_yt_rank": 82,
     "proj_yt_rank": 82
   },
@@ -2010,30 +1995,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 2.75,
-    "proj_hpd": 2.75,
-    "cur_hpd_rank": 20,
-    "proj_hpd_rank": 20,
-    "cur_yt": 13.62,
-    "proj_yt": 13.62,
+    "cur_hpd": 2.77,
+    "proj_hpd": 2.77,
+    "cur_hpd_rank": 21,
+    "proj_hpd_rank": 21,
+    "cur_yt": 13.1,
+    "proj_yt": 13.1,
     "cur_yt_rank": 81,
     "proj_yt_rank": 81
-  },
-  {
-    "store": "13",
-    "name": "Richwood",
-    "region": "Region 04",
-    "units_removed": 0,
-    "units_disposed": 0,
-    "units_pending": 0,
-    "cur_hpd": 2.55,
-    "proj_hpd": 2.55,
-    "cur_hpd_rank": 13,
-    "proj_hpd_rank": 13,
-    "cur_yt": 11.23,
-    "proj_yt": 11.23,
-    "cur_yt_rank": 66,
-    "proj_yt_rank": 66
   },
   {
     "store": "17",
@@ -2042,14 +2011,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 2,
     "units_disposed": 2,
     "units_pending": 0,
-    "cur_hpd": 3.34,
-    "proj_hpd": 3.34,
-    "cur_hpd_rank": 44,
-    "proj_hpd_rank": 44,
-    "cur_yt": 8.3,
-    "proj_yt": 8.3,
-    "cur_yt_rank": 32,
-    "proj_yt_rank": 32
+    "cur_hpd": 3.36,
+    "proj_hpd": 3.36,
+    "cur_hpd_rank": 50,
+    "proj_hpd_rank": 50,
+    "cur_yt": 7.83,
+    "proj_yt": 7.83,
+    "cur_yt_rank": 28,
+    "proj_yt_rank": 28
   },
   {
     "store": "20",
@@ -2058,30 +2027,30 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.55,
-    "proj_hpd": 3.55,
-    "cur_hpd_rank": 60,
-    "proj_hpd_rank": 60,
-    "cur_yt": 13.16,
-    "proj_yt": 13.16,
+    "cur_hpd": 3.65,
+    "proj_hpd": 3.65,
+    "cur_hpd_rank": 63,
+    "proj_hpd_rank": 63,
+    "cur_yt": 12.75,
+    "proj_yt": 12.75,
     "cur_yt_rank": 80,
     "proj_yt_rank": 80
   },
   {
-    "store": "109",
-    "name": "Aransas Pass",
+    "store": "29",
+    "name": "S Corpus Christi",
     "region": "Region 04",
-    "units_removed": 0,
-    "units_disposed": 0,
+    "units_removed": 1,
+    "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 2.9,
-    "proj_hpd": 2.9,
-    "cur_hpd_rank": 28,
-    "proj_hpd_rank": 28,
-    "cur_yt": 10.09,
-    "proj_yt": 10.09,
-    "cur_yt_rank": 54,
-    "proj_yt_rank": 54
+    "cur_hpd": 2.85,
+    "proj_hpd": 2.85,
+    "cur_hpd_rank": 26,
+    "proj_hpd_rank": 26,
+    "cur_yt": 12.03,
+    "proj_yt": 12.03,
+    "cur_yt_rank": 73,
+    "proj_yt_rank": 73
   },
   {
     "store": "19",
@@ -2090,14 +2059,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.53,
-    "proj_hpd": 3.53,
-    "cur_hpd_rank": 57,
-    "proj_hpd_rank": 57,
-    "cur_yt": 10.1,
-    "proj_yt": 10.1,
-    "cur_yt_rank": 55,
-    "proj_yt_rank": 55
+    "cur_hpd": 3.57,
+    "proj_hpd": 3.57,
+    "cur_hpd_rank": 58,
+    "proj_hpd_rank": 58,
+    "cur_yt": 9.7,
+    "proj_yt": 9.7,
+    "cur_yt_rank": 51,
+    "proj_yt_rank": 51
   },
   {
     "store": "30",
@@ -2106,12 +2075,12 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.36,
-    "proj_hpd": 3.36,
-    "cur_hpd_rank": 45,
-    "proj_hpd_rank": 45,
-    "cur_yt": 9.54,
-    "proj_yt": 9.54,
+    "cur_hpd": 3.45,
+    "proj_hpd": 3.45,
+    "cur_hpd_rank": 54,
+    "proj_hpd_rank": 54,
+    "cur_yt": 9.21,
+    "proj_yt": 9.21,
     "cur_yt_rank": 43,
     "proj_yt_rank": 43
   },
@@ -2122,14 +2091,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.53,
-    "proj_hpd": 3.53,
-    "cur_hpd_rank": 58,
-    "proj_hpd_rank": 58,
-    "cur_yt": 8.34,
-    "proj_yt": 8.34,
-    "cur_yt_rank": 34,
-    "proj_yt_rank": 34
+    "cur_hpd": 3.55,
+    "proj_hpd": 3.55,
+    "cur_hpd_rank": 57,
+    "proj_hpd_rank": 57,
+    "cur_yt": 8.19,
+    "proj_yt": 8.19,
+    "cur_yt_rank": 31,
+    "proj_yt_rank": 31
   },
   {
     "store": "16",
@@ -2138,12 +2107,12 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 4.15,
-    "proj_hpd": 4.15,
-    "cur_hpd_rank": 76,
-    "proj_hpd_rank": 76,
-    "cur_yt": 11.66,
-    "proj_yt": 11.66,
+    "cur_hpd": 4.17,
+    "proj_hpd": 4.17,
+    "cur_hpd_rank": 77,
+    "proj_hpd_rank": 77,
+    "cur_yt": 11.54,
+    "proj_yt": 11.54,
     "cur_yt_rank": 71,
     "proj_yt_rank": 71
   },
@@ -2154,14 +2123,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 4.02,
-    "proj_hpd": 4.02,
+    "cur_hpd": 3.98,
+    "proj_hpd": 3.98,
     "cur_hpd_rank": 74,
     "proj_hpd_rank": 74,
-    "cur_yt": 10.72,
-    "proj_yt": 10.72,
-    "cur_yt_rank": 62,
-    "proj_yt_rank": 62
+    "cur_yt": 9.96,
+    "proj_yt": 9.96,
+    "cur_yt_rank": 54,
+    "proj_yt_rank": 54
   },
   {
     "store": "6",
@@ -2170,14 +2139,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 3.83,
-    "proj_hpd": 3.83,
-    "cur_hpd_rank": 68,
-    "proj_hpd_rank": 68,
-    "cur_yt": 6.99,
-    "proj_yt": 6.99,
-    "cur_yt_rank": 15,
-    "proj_yt_rank": 15
+    "cur_hpd": 3.8,
+    "proj_hpd": 3.8,
+    "cur_hpd_rank": 67,
+    "proj_hpd_rank": 67,
+    "cur_yt": 6.74,
+    "proj_yt": 6.74,
+    "cur_yt_rank": 14,
+    "proj_yt_rank": 14
   },
   {
     "store": "11",
@@ -2186,12 +2155,12 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 4.32,
-    "proj_hpd": 4.32,
-    "cur_hpd_rank": 81,
-    "proj_hpd_rank": 81,
-    "cur_yt": 9.65,
-    "proj_yt": 9.65,
+    "cur_hpd": 4.28,
+    "proj_hpd": 4.28,
+    "cur_hpd_rank": 80,
+    "proj_hpd_rank": 80,
+    "cur_yt": 9.48,
+    "proj_yt": 9.48,
     "cur_yt_rank": 47,
     "proj_yt_rank": 47
   },
@@ -2204,12 +2173,12 @@ const RON_STORE_IMPACTS = [
     "units_pending": 0,
     "cur_hpd": 3.54,
     "proj_hpd": 3.54,
-    "cur_hpd_rank": 59,
-    "proj_hpd_rank": 59,
-    "cur_yt": 9.51,
-    "proj_yt": 9.51,
-    "cur_yt_rank": 42,
-    "proj_yt_rank": 42
+    "cur_hpd_rank": 56,
+    "proj_hpd_rank": 56,
+    "cur_yt": 9.03,
+    "proj_yt": 9.03,
+    "cur_yt_rank": 38,
+    "proj_yt_rank": 38
   },
   {
     "store": "117",
@@ -2218,14 +2187,14 @@ const RON_STORE_IMPACTS = [
     "units_removed": 1,
     "units_disposed": 1,
     "units_pending": 0,
-    "cur_hpd": 2.85,
-    "proj_hpd": 2.85,
-    "cur_hpd_rank": 25,
-    "proj_hpd_rank": 25,
-    "cur_yt": 9.01,
-    "proj_yt": 9.01,
-    "cur_yt_rank": 38,
-    "proj_yt_rank": 38
+    "cur_hpd": 2.86,
+    "proj_hpd": 2.86,
+    "cur_hpd_rank": 27,
+    "proj_hpd_rank": 27,
+    "cur_yt": 8.42,
+    "proj_yt": 8.42,
+    "cur_yt_rank": 35,
+    "proj_yt_rank": 35
   }
 ];
 
@@ -23316,7 +23285,7 @@ window.addEventListener('load', () => {
   new Chart(document.getElementById('chartType'), {
     type: 'bar',
     data: { labels: Object.keys(typeData), datasets: [{ data: Object.values(typeData),
-      backgroundColor: '#2D6A2D', borderRadius: 4 }] },
+      backgroundColor: '#0D5540', borderRadius: 4 }] },
     options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: { x: { grid: { color: '#f0f0ee' }, ticks: { font: { size: 11 } } },
@@ -23338,7 +23307,7 @@ window.addEventListener('load', () => {
   new Chart(document.getElementById('chartHPD'), {
     type: 'bar',
     data: { labels: Object.keys(hpdBuckets), datasets: [{ label: 'Stores', data: Object.values(hpdBuckets),
-      backgroundColor: Object.keys(hpdBuckets).map(k => parseFloat(k) < 1.8 ? '#C0392B' : '#2D6A2D'),
+      backgroundColor: Object.keys(hpdBuckets).map(k => parseFloat(k) < 1.8 ? '#C0392B' : '#0D5540'),
       borderRadius: 4 }] },
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
@@ -23362,7 +23331,7 @@ window.addEventListener('load', () => {
   new Chart(document.getElementById('chartSpend'), {
     type: 'bar',
     data: { labels: ['<$5K','$5K–15K','$15K–30K','$30K–50K','$50K–75K','$75K–100K','>$100K'],
-      datasets: [{ data: spendBuckets, backgroundColor: '#F5C400', borderRadius: 4 }] },
+      datasets: [{ data: spendBuckets, backgroundColor: '#FFE901', borderRadius: 4 }] },
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
       scales: { y: { title: { display: true, text: '# assets', font: { size: 11 } } } } }
@@ -23375,7 +23344,7 @@ window.addEventListener('load', () => {
   new Chart(document.getElementById('chartOwnership'), {
     type: 'doughnut',
     data: { labels: ['Company Owned','Operating Lease'],
-      datasets: [{ data: [ownedCount, leasedCount], backgroundColor: ['#2D6A2D','#F5C400'], borderWidth: 2, borderColor: '#fff' }] },
+      datasets: [{ data: [ownedCount, leasedCount], backgroundColor: ['#0D5540','#FFE901'], borderWidth: 2, borderColor: '#fff' }] },
     options: { responsive: true, maintainAspectRatio: false, cutout: '60%',
       plugins: { legend: { display: false } } }
   });
@@ -23410,7 +23379,7 @@ function buildDistCharts() {
       <td><strong>${d.store}</strong><br><span style="font-size:10px;color:var(--gray-3)">${d.store_name||''}</span></td>
       <td class="num">${d.asset_count}</td>
       <td class="num">${d.avg_hpd.toFixed(2)}</td>
-      <td class="num" style="color:${d.hpd_vs_avg_pct < 0 ? '#C0392B':'#2D6A2D'}">${d.hpd_vs_avg_pct > 0 ? '+' : ''}${d.hpd_vs_avg_pct}%</td>
+      <td class="num" style="color:${d.hpd_vs_avg_pct < 0 ? '#C0392B':'#0D5540'}">${d.hpd_vs_avg_pct > 0 ? '+' : ''}${d.hpd_vs_avg_pct}%</td>
       <td class="num">$${d.avg_cph != null ? d.avg_cph.toFixed(2) : '—'}</td>
       <td class="num">$${Math.round(d.total_annual_cost).toLocaleString()}</td>
       <td class="num">${d.insufficient_count || 0}</td>
@@ -23452,7 +23421,7 @@ function buildDistCharts() {
     distByStore[s][t] = (distByStore[s][t]||0)+1;
   });
   const allTypes = [...new Set(ASSET_DETAIL.filter(a=>a.function==='Distribution').map(a=>a.type))];
-  const colors = ['#2D6A2D','#3D8B3D','#F5C400','#E6B800','#ABABAB','#555550','#C0392B','#D35400'];
+  const colors = ['#0D5540','#137D5E','#FFE901','#A39500','#ABABAB','#555550','#C0392B','#D35400'];
   new Chart(document.getElementById('chartDistMix'), {
     type: 'bar',
     data: { labels: Object.keys(distByStore).map(s => 'Store '+s),
@@ -23505,9 +23474,9 @@ function buildMWCharts() {
     data: { labels: mwAssets.map(a => a.asset),
       datasets: [
         { label: 'Adj. Lifetime Maintenance Spend ($)', data: mwAssets.map(a => a.adj_spend||0),
-          backgroundColor: '#2D6A2D', yAxisID: 'y', borderRadius: 4 },
+          backgroundColor: '#0D5540', yAxisID: 'y', borderRadius: 4 },
         { label: 'HPD (proj.)', type: 'line', data: mwAssets.map(a => a.hpd||0),
-          borderColor: '#F5C400', backgroundColor: 'rgba(245,196,0,0.1)', yAxisID: 'y2',
+          borderColor: '#FFE901', backgroundColor: 'rgba(245,196,0,0.1)', yAxisID: 'y2',
           borderWidth: 2, pointRadius: 5 }
       ]
     },
@@ -23592,7 +23561,7 @@ function openDrawer(storeNum) {
 
   const vsAvgLabel = s.avg_hpd < STORE_AVG_HPD
     ? `<span style="color:#D35400">${Math.abs(s.hpd_vs_avg_pct)}% below company average</span>`
-    : `<span style="color:#2D6A2D">+${s.hpd_vs_avg_pct}% above company average</span>`;
+    : `<span style="color:#0D5540">+${s.hpd_vs_avg_pct}% above company average</span>`;
   const hpdStatus = s.flagged
     ? `<span style="color:#C0392B;font-weight:700">⚠ FLAGGED — has flagged asset(s)</span><br>${vsAvgLabel}`
     : vsAvgLabel;
@@ -23603,7 +23572,7 @@ function openDrawer(storeNum) {
     ${newCount > 0 ? `<div class="pending-note">⚠ ${newCount} unit(s) placed in service 2026 — excluded from utilization rankings (insufficient history)</div>` : ''}
     <div class="drawer-metrics">
       <div class="drawer-metric"><div class="drawer-metric-label">Avg HPD (proj.)</div><div class="drawer-metric-value">${s.avg_hpd.toFixed(2)}</div><div class="drawer-metric-sub">Rank ${s.hpd_rank} of ${STORE_SUMMARY.length} stores</div></div>
-      <div class="drawer-metric"><div class="drawer-metric-label">vs Benchmark</div><div class="drawer-metric-value" style="color:${s.hpd_vs_avg_pct<0?'#D35400':'#2D6A2D'}">${s.hpd_vs_avg_pct > 0 ? '+' : ''}${s.hpd_vs_avg_pct}%</div><div class="drawer-metric-sub">Benchmark: ${STORE_AVG_HPD.toFixed(3)} HPD · Rank 1 = best</div></div>
+      <div class="drawer-metric"><div class="drawer-metric-label">vs Benchmark</div><div class="drawer-metric-value" style="color:${s.hpd_vs_avg_pct<0?'#D35400':'#0D5540'}">${s.hpd_vs_avg_pct > 0 ? '+' : ''}${s.hpd_vs_avg_pct}%</div><div class="drawer-metric-sub">Benchmark: ${STORE_AVG_HPD.toFixed(3)} HPD · Rank 1 = best</div></div>
       <div class="drawer-metric"><div class="drawer-metric-label">Yard Tickets / Unit / Day</div><div class="drawer-metric-value">${s.ys_per_unit_bday != null ? s.ys_per_unit_bday.toFixed(2) : '—'}</div><div class="drawer-metric-sub">${s.ys_rank ? 'Rank ' + s.ys_rank + ' of ' + STORE_SUMMARY.length : 'No data'}</div></div>
       <div class="drawer-metric"><div class="drawer-metric-label">Avg Cost / Hr</div><div class="drawer-metric-value">$${s.avg_cph != null ? s.avg_cph.toFixed(2) : '—'}</div><div class="drawer-metric-sub">Fleet avg: $${STORE_AVG_CPH.toFixed(2)}</div></div>
       <div class="drawer-metric"><div class="drawer-metric-label">Annual Fleet Cost</div><div class="drawer-metric-value" style="font-size:16px">$${Math.round(s.total_annual_cost).toLocaleString()}</div><div class="drawer-metric-sub">flat rate basis</div></div>
@@ -23646,7 +23615,7 @@ function buildRegionalTab() {
   const sorted = [...REGION_SUMMARY].sort((a,b) => a.region.localeCompare(b.region));
   tbody.innerHTML = sorted.map(r => {
     const vsAvg = r.hpd_vs_avg_pct;
-    const vsColor = vsAvg < -10 ? '#C0392B' : vsAvg < 0 ? '#D35400' : '#2D6A2D';
+    const vsColor = vsAvg < -10 ? '#C0392B' : vsAvg < 0 ? '#D35400' : '#0D5540';
     const belowBadge = r.stores_below_avg > 0
       ? `<span class="badge" style="background:#FDE9E9;color:#C0392B;border:1px solid #C0392B">${r.stores_below_avg} of ${r.store_count}</span>`
       : '<span class="badge badge-green">None</span>';
@@ -23654,7 +23623,7 @@ function buildRegionalTab() {
       ? `<span class="badge badge-red">${r.flagged_actionable} actionable</span>${r.flagged_protected > 0 ? ` <span class="badge" style="background:#F5F5F5;color:#666;border:1px solid #ccc">${r.flagged_protected} protected</span>` : ''}`
       : (r.flagged_protected > 0 ? `<span class="badge" style="background:#F5F5F5;color:#666;border:1px solid #ccc">${r.flagged_protected} protected</span>` : '<span class="badge badge-green">None</span>');
     return `<tr onclick="document.getElementById('reg-filter').value='${r.region}';renderRegionStores()" style="cursor:pointer">
-      <td><strong>${r.region}</strong>${r.disposed_count > 0 ? `<br><span class="badge" style="background:#2D6A2D;color:white;border:1px solid #1F4D1F;font-size:9px;margin-top:3px;display:inline-block" title="${r.disposed_count} units disposed via Ron's approved removals, $${Math.round(r.disposed_savings).toLocaleString()}/yr realized">✓ Reduced (${r.disposed_count})</span>` : ''}</td>
+      <td><strong>${r.region}</strong>${r.disposed_count > 0 ? `<br><span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:9px;margin-top:3px;display:inline-block" title="${r.disposed_count} units disposed via Ron's approved removals, $${Math.round(r.disposed_savings).toLocaleString()}/yr realized">✓ Reduced (${r.disposed_count})</span>` : ''}</td>
       <td class="num">${r.store_count}</td>
       <td class="num">${r.asset_count}</td>
       <td class="num">${r.avg_hpd != null ? r.avg_hpd.toFixed(2) : '—'}</td>
@@ -23672,13 +23641,13 @@ function buildRegionalTab() {
   // HPD by region chart
   const labels = sorted.map(r => r.region);
   const hpdData = sorted.map(r => r.avg_hpd || 0);
-  const hpdColors = sorted.map(r => r.avg_hpd < STORE_AVG_HPD * 0.9 ? '#C0392B' : '#2D6A2D');
+  const hpdColors = sorted.map(r => r.avg_hpd < STORE_AVG_HPD * 0.9 ? '#C0392B' : '#0D5540');
   new Chart(document.getElementById('chartRegionHPD'), {
     type: 'bar',
     data: { labels, datasets: [
       { label: 'Avg HPD', data: hpdData, backgroundColor: hpdColors, borderRadius: 4 },
       { label: 'Benchmark', data: labels.map(() => STORE_AVG_HPD), type: 'line',
-        borderColor: '#F5C400', borderWidth: 2, borderDash: [5,3], pointRadius: 0 }
+        borderColor: '#FFE901', borderWidth: 2, borderDash: [5,3], pointRadius: 0 }
     ]},
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { display: false } },
@@ -23691,9 +23660,9 @@ function buildRegionalTab() {
     type: 'bar',
     data: { labels, datasets: [
       { label: 'Annual Cost ($)', data: sorted.map(r => r.total_annual_cost||0),
-        backgroundColor: '#2D6A2D', borderRadius: 4, yAxisID: 'y' },
+        backgroundColor: '#0D5540', borderRadius: 4, yAxisID: 'y' },
       { label: 'Fleet Units', data: sorted.map(r => r.asset_count||0),
-        type: 'line', borderColor: '#F5C400', backgroundColor: 'rgba(245,196,0,0.1)',
+        type: 'line', borderColor: '#FFE901', backgroundColor: 'rgba(245,196,0,0.1)',
         borderWidth: 2, pointRadius: 5, yAxisID: 'y2' }
     ]},
     options: { responsive: true, maintainAspectRatio: false,
@@ -23726,7 +23695,7 @@ function renderRegionStores() {
   const maxHPD = 4.5;
   document.getElementById('region-stores-body').innerHTML = data.map(s => {
     const pct = Math.min(100,(s.avg_hpd/maxHPD*100)).toFixed(0);
-    const fillColor = s.flagged ? '#C0392B' : s.avg_hpd < STORE_AVG_HPD ? '#D35400' : '#2D6A2D';
+    const fillColor = s.flagged ? '#C0392B' : s.avg_hpd < STORE_AVG_HPD ? '#D35400' : '#0D5540';
     const badge = s.new_store
       ? '<span class="badge badge-yellow">Insuff. History</span>'
       : s.is_below_min
@@ -23744,7 +23713,7 @@ function renderRegionStores() {
       <td>${s.store_name||'—'}</td>
       <td class="num">${s.asset_count}</td>
       <td><div class="util-bar"><div class="util-bg"><div class="util-fill" style="width:${pct}%;background:${fillColor}"></div></div><span class="util-val">${s.avg_hpd != null ? s.avg_hpd.toFixed(2) : '—'}</span></div></td>
-      <td class="num" style="color:${s.hpd_vs_avg_pct<0?'#C0392B':'#2D6A2D'}">${s.hpd_vs_avg_pct>0?'+':''}${s.hpd_vs_avg_pct}%</td>
+      <td class="num" style="color:${s.hpd_vs_avg_pct<0?'#C0392B':'#0D5540'}">${s.hpd_vs_avg_pct>0?'+':''}${s.hpd_vs_avg_pct}%</td>
       <td class="num">${s.hpd_rank} / 86</td>
       <td class="num">${s.ys_per_unit_bday!=null?s.ys_per_unit_bday.toFixed(2):'—'}</td>
       <td class="num">$${s.avg_cph!=null?s.avg_cph.toFixed(2):'—'}</td>
@@ -23812,9 +23781,9 @@ function renderBlendedStores() {
       const newTier = r.tier_tag === 'top20'    ? `<span class="tier-tag tier-top20">Top 20</span>`
                     : r.tier_tag === 'bottom20' ? `<span class="tier-tag tier-bottom20">Bottom 20</span>` : '';
       const reasonTag = r.target_reason === 'transfer'
-        ? `<span class="badge" style="background:#FFF3D6;color:#B58900;font-size:9px;border:1px solid #B58900">Potential Transfer</span>`
+        ? `<span class="badge" style="background:#FFF3D6;color:#A39500;font-size:9px;border:1px solid #A39500">Potential Transfer</span>`
         : r.target_reason === 'consolidation'
-          ? `<span class="badge" style="background:#E8F5E9;color:#2D6A2D;font-size:9px;border:1px solid #2D6A2D">Consolidation</span>`
+          ? `<span class="badge" style="background:#E7EEEC;color:#0D5540;font-size:9px;border:1px solid #0D5540">Consolidation</span>`
           : `<span class="badge badge-red" style="font-size:9px">Direct Flagged</span>`;
       return `<div class="removal-step ${stepClass}">
         <div class="step-num">${r.step}</div>
@@ -23859,7 +23828,7 @@ function renderBlendedStores() {
     return assets.map(a => {
       const isFlagged = a.flagged;
       const hpdFill  = Math.min(100, ((a.hpd||0)/4.5*100)).toFixed(0);
-      const hpdColor = isFlagged ? '#C0392B' : (a.hpd||0) < STORE_AVG_HPD ? '#D35400' : '#2D6A2D';
+      const hpdColor = isFlagged ? '#C0392B' : (a.hpd||0) < STORE_AVG_HPD ? '#D35400' : '#0D5540';
       const vsAvg    = (a.hpd && STORE_AVG_HPD) ? (((a.hpd - STORE_AVG_HPD)/STORE_AVG_HPD)*100).toFixed(1) : null;
       return `<tr class="${isFlagged ? 'asset-flagged' : ''}">
         <td>${isFlagged ? '<span class="badge badge-red" style="font-size:9px">⚠</span>' : ''}</td>
@@ -23872,7 +23841,7 @@ function renderBlendedStores() {
           <div class="hpd-bg"><div class="hpd-fill" style="width:${hpdFill}%;background:${hpdColor}"></div></div>
           <span style="font-size:11px;color:${hpdColor};font-weight:${isFlagged?'700':'400'}">${a.hpd != null ? a.hpd.toFixed(2) : '—'}</span>
         </div></td>
-        <td class="num" style="color:${vsAvg<0?'#C0392B':'#2D6A2D'}">${vsAvg != null ? (vsAvg>0?'+':'')+vsAvg+'%' : '—'}</td>
+        <td class="num" style="color:${vsAvg<0?'#C0392B':'#0D5540'}">${vsAvg != null ? (vsAvg>0?'+':'')+vsAvg+'%' : '—'}</td>
         <td class="num">$${a.cph != null ? a.cph.toFixed(2) : '—'}</td>
         <td class="num">$${a.adj_spend != null ? Math.round(a.adj_spend).toLocaleString() : '—'}</td>
         <td class="num">$${a.avg_mo_spend != null ? Math.round(a.avg_mo_spend).toLocaleString() : '—'}</td>
@@ -23892,8 +23861,8 @@ function renderBlendedStores() {
     const isStoreFlagged = s.flagged;
     const isNewStore    = s.new_store === true;
     const isBelowMin    = s.is_below_min === true;
-    const vsColor = s.hpd_vs_avg_pct < -10 ? '#C0392B' : s.hpd_vs_avg_pct < 0 ? '#D35400' : '#2D6A2D';
-    const fillColor = isStoreFlagged ? '#C0392B' : (s.avg_hpd||0) < STORE_AVG_HPD ? '#D35400' : '#2D6A2D';
+    const vsColor = s.hpd_vs_avg_pct < -10 ? '#C0392B' : s.hpd_vs_avg_pct < 0 ? '#D35400' : '#0D5540';
+    const fillColor = isStoreFlagged ? '#C0392B' : (s.avg_hpd||0) < STORE_AVG_HPD ? '#D35400' : '#0D5540';
 
     const tierPills = buildTierPills(s);
     const flagPill = isNewStore
@@ -23912,7 +23881,7 @@ function renderBlendedStores() {
       <div class="store-hdr${!isNewStore && isStoreFlagged ? ' flagged-store' : ''}" onclick="toggleStore('${key}')">
         <div class="store-chevron" id="chev-${key}">›</div>
         <div class="store-name-cell" style="min-width:180px;padding:10px 12px;border-right:1px solid var(--gray-1)">
-          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#2D6A2D;color:white;border:1px solid #1F4D1F;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
+          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
           <div class="sloc">${s.region} &nbsp;·&nbsp; ${s.asset_count} units${s.insufficient_count>0 ? ' · '+s.insufficient_count+' new' : ''}</div>
           <div style="margin-top:2px">${flagPill}${storeFlagPill}</div>
         </div>
@@ -23920,7 +23889,7 @@ function renderBlendedStores() {
           <div class="cell-label">Avg HPD</div>
           <div class="cell-val" style="color:${fillColor}">${s.avg_hpd != null ? s.avg_hpd.toFixed(2) : '—'}</div>
           <div class="cell-sub" style="color:${vsColor}">${s.hpd_vs_avg_pct>0?'+':''}${s.hpd_vs_avg_pct}% vs avg</div>
-          ${s.hpd_lift_from_disposal != null ? `<div class="cell-sub" style="color:#2D6A2D;font-weight:600" title="Implied pre-disposal HPD was ${s.implied_pre_hpd.toFixed(2)}. Workload conserved across ${s.disposed_count} fewer unit${s.disposed_count > 1 ? 's' : ''}.">▲${s.hpd_lift_from_disposal.toFixed(2)} from disposal</div>` : ''}
+          ${s.hpd_lift_from_disposal != null ? `<div class="cell-sub" style="color:#0D5540;font-weight:600" title="Implied pre-disposal HPD was ${s.implied_pre_hpd.toFixed(2)}. Workload conserved across ${s.disposed_count} fewer unit${s.disposed_count > 1 ? 's' : ''}.">▲${s.hpd_lift_from_disposal.toFixed(2)} from disposal</div>` : ''}
         </div>
         <div class="store-hdr-cell">
           <div class="cell-label">HPD Rank</div>
@@ -23947,7 +23916,7 @@ function renderBlendedStores() {
           <div class="cell-val">${s.ys_12mo != null ? Math.round(s.ys_12mo).toLocaleString() : '—'}</div>
           <div class="cell-sub">yard tickets</div>
         </div>
-        <div class="store-hdr-cell" style="flex:1;background:${ri && ri.removals && ri.removals.length > 0 ? 'linear-gradient(90deg, #F4FAF0 0%, #FFFBE6 100%)' : 'transparent'}">
+        <div class="store-hdr-cell" style="flex:1;background:${ri && ri.removals && ri.removals.length > 0 ? 'linear-gradient(90deg, #F0F5F4 0%, #FFFCE1 100%)' : 'transparent'}">
           <div class="cell-label" style="color:${ri && ri.removals && ri.removals.length > 0 ? 'var(--green)' : 'var(--gray-3)'}">${ri && ri.removals && ri.removals.length > 0 ? 'With Recommendation' : 'Lifetime Maint. Spend'}</div>
           ${ri && ri.removals && ri.removals.length > 0 ? `
             <div style="display:flex;gap:12px;align-items:center;margin-top:2px">
@@ -24043,9 +24012,9 @@ function renderBlendedStoresOp() {
       const newTier = r.tier_tag === 'top20'    ? `<span class="tier-tag tier-top20">Top 20</span>`
                     : r.tier_tag === 'bottom20' ? `<span class="tier-tag tier-bottom20">Bottom 20</span>` : '';
       const reasonTag = r.target_reason === 'transfer'
-        ? `<span class="badge" style="background:#FFF3D6;color:#B58900;font-size:9px;border:1px solid #B58900">Potential Transfer</span>`
+        ? `<span class="badge" style="background:#FFF3D6;color:#A39500;font-size:9px;border:1px solid #A39500">Potential Transfer</span>`
         : r.target_reason === 'consolidation'
-          ? `<span class="badge" style="background:#E8F5E9;color:#2D6A2D;font-size:9px;border:1px solid #2D6A2D">Consolidation</span>`
+          ? `<span class="badge" style="background:#E7EEEC;color:#0D5540;font-size:9px;border:1px solid #0D5540">Consolidation</span>`
           : `<span class="badge badge-red" style="font-size:9px">Direct Flagged</span>`;
       return `<div class="removal-step ${stepClass}">
         <div class="step-num">${r.step}</div>
@@ -24090,7 +24059,7 @@ function renderBlendedStoresOp() {
     return assets.map(a => {
       const isFlagged = a.flagged;
       const hpdFill  = Math.min(100, ((a.hpd||0)/4.5*100)).toFixed(0);
-      const hpdColor = isFlagged ? '#C0392B' : (a.hpd||0) < STORE_AVG_HPD ? '#D35400' : '#2D6A2D';
+      const hpdColor = isFlagged ? '#C0392B' : (a.hpd||0) < STORE_AVG_HPD ? '#D35400' : '#0D5540';
       const vsAvg    = (a.hpd && STORE_AVG_HPD) ? (((a.hpd - STORE_AVG_HPD)/STORE_AVG_HPD)*100).toFixed(1) : null;
       return `<tr class="${isFlagged ? 'asset-flagged' : ''}">
         <td>${isFlagged ? '<span class="badge badge-red" style="font-size:9px">⚠</span>' : ''}</td>
@@ -24103,7 +24072,7 @@ function renderBlendedStoresOp() {
           <div class="hpd-bg"><div class="hpd-fill" style="width:${hpdFill}%;background:${hpdColor}"></div></div>
           <span style="font-size:11px;color:${hpdColor};font-weight:${isFlagged?'700':'400'}">${a.hpd != null ? a.hpd.toFixed(2) : '—'}</span>
         </div></td>
-        <td class="num" style="color:${vsAvg<0?'#C0392B':'#2D6A2D'}">${vsAvg != null ? (vsAvg>0?'+':'')+vsAvg+'%' : '—'}</td>
+        <td class="num" style="color:${vsAvg<0?'#C0392B':'#0D5540'}">${vsAvg != null ? (vsAvg>0?'+':'')+vsAvg+'%' : '—'}</td>
         <td class="num">$${a.cph != null ? a.cph.toFixed(2) : '—'}</td>
         <td class="num">$${a.adj_spend != null ? Math.round(a.adj_spend).toLocaleString() : '—'}</td>
         <td class="num">$${a.avg_mo_spend != null ? Math.round(a.avg_mo_spend).toLocaleString() : '—'}</td>
@@ -24123,8 +24092,8 @@ function renderBlendedStoresOp() {
     const isStoreFlagged = s.flagged;
     const isNewStore    = s.new_store === true;
     const isBelowMin    = s.is_below_min === true;
-    const vsColor = s.hpd_vs_avg_pct < -10 ? '#C0392B' : s.hpd_vs_avg_pct < 0 ? '#D35400' : '#2D6A2D';
-    const fillColor = isStoreFlagged ? '#C0392B' : (s.avg_hpd||0) < STORE_AVG_HPD ? '#D35400' : '#2D6A2D';
+    const vsColor = s.hpd_vs_avg_pct < -10 ? '#C0392B' : s.hpd_vs_avg_pct < 0 ? '#D35400' : '#0D5540';
+    const fillColor = isStoreFlagged ? '#C0392B' : (s.avg_hpd||0) < STORE_AVG_HPD ? '#D35400' : '#0D5540';
 
     const tierPills = buildTierPills(s);
     const flagPill = isNewStore
@@ -24143,7 +24112,7 @@ function renderBlendedStoresOp() {
       <div class="store-hdr${!isNewStore && isStoreFlagged ? ' flagged-store' : ''}" onclick="toggleStoreOp('${key}')">
         <div class="store-chevron" id="chevop-${key}">›</div>
         <div class="store-name-cell" style="min-width:180px;padding:10px 12px;border-right:1px solid var(--gray-1)">
-          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#2D6A2D;color:white;border:1px solid #1F4D1F;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
+          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
           <div class="sloc">${s.region} &nbsp;·&nbsp; ${s.asset_count} units${s.insufficient_count>0 ? ' · '+s.insufficient_count+' new' : ''}</div>
           <div style="margin-top:2px">${flagPill}${storeFlagPill}</div>
         </div>
@@ -24151,7 +24120,7 @@ function renderBlendedStoresOp() {
           <div class="cell-label">Avg HPD</div>
           <div class="cell-val" style="color:${fillColor}">${s.avg_hpd != null ? s.avg_hpd.toFixed(2) : '—'}</div>
           <div class="cell-sub" style="color:${vsColor}">${s.hpd_vs_avg_pct>0?'+':''}${s.hpd_vs_avg_pct}% vs avg</div>
-          ${s.hpd_lift_from_disposal != null ? `<div class="cell-sub" style="color:#2D6A2D;font-weight:600" title="Implied pre-disposal HPD was ${s.implied_pre_hpd.toFixed(2)}. Workload conserved across ${s.disposed_count} fewer unit${s.disposed_count > 1 ? 's' : ''}.">▲${s.hpd_lift_from_disposal.toFixed(2)} from disposal</div>` : ''}
+          ${s.hpd_lift_from_disposal != null ? `<div class="cell-sub" style="color:#0D5540;font-weight:600" title="Implied pre-disposal HPD was ${s.implied_pre_hpd.toFixed(2)}. Workload conserved across ${s.disposed_count} fewer unit${s.disposed_count > 1 ? 's' : ''}.">▲${s.hpd_lift_from_disposal.toFixed(2)} from disposal</div>` : ''}
         </div>
         <div class="store-hdr-cell">
           <div class="cell-label">HPD Rank</div>
@@ -24178,7 +24147,7 @@ function renderBlendedStoresOp() {
           <div class="cell-val">${s.ys_12mo != null ? Math.round(s.ys_12mo).toLocaleString() : '—'}</div>
           <div class="cell-sub">yard tickets</div>
         </div>
-        <div class="store-hdr-cell" style="flex:1;background:${ri && ri.removals && ri.removals.length > 0 ? 'linear-gradient(90deg, #F4FAF0 0%, #FFFBE6 100%)' : 'transparent'}">
+        <div class="store-hdr-cell" style="flex:1;background:${ri && ri.removals && ri.removals.length > 0 ? 'linear-gradient(90deg, #F0F5F4 0%, #FFFCE1 100%)' : 'transparent'}">
           <div class="cell-label" style="color:${ri && ri.removals && ri.removals.length > 0 ? 'var(--green)' : 'var(--gray-3)'}">${ri && ri.removals && ri.removals.length > 0 ? 'With Recommendation' : 'Lifetime Maint. Spend'}</div>
           ${ri && ri.removals && ri.removals.length > 0 ? `
             <div style="display:flex;gap:12px;align-items:center;margin-top:2px">
