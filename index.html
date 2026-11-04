@@ -23631,7 +23631,7 @@ function buildRegionalTab() {
       ? `<span class="badge badge-red">${r.flagged_actionable} actionable</span>${r.flagged_protected > 0 ? ` <span class="badge" style="background:#F5F5F5;color:#666;border:1px solid #ccc">${r.flagged_protected} protected</span>` : ''}`
       : (r.flagged_protected > 0 ? `<span class="badge" style="background:#F5F5F5;color:#666;border:1px solid #ccc">${r.flagged_protected} protected</span>` : '<span class="badge badge-green">None</span>');
     return `<tr onclick="document.getElementById('reg-filter').value='${r.region}';renderRegionStores()" style="cursor:pointer">
-      <td><strong>${r.region}</strong>${r.disposed_count > 0 ? `<br><span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:9px;margin-top:3px;display:inline-block" title="${r.disposed_count} units disposed via Ron's approved removals, $${Math.round(r.disposed_savings).toLocaleString()}/yr realized">✓ Reduced (${r.disposed_count})</span>` : ''}</td>
+      <td><strong>${r.region}</strong>${r.disposed_count > 0 ? `<br><span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:9px;margin-top:3px;display:inline-block" title="${r.disposed_count} unit(s) removed from this region's fleet (approved removals, roster drops, and pending sales), $${Math.round(r.disposed_savings).toLocaleString()}/yr realized">✓ Reduced (${r.disposed_count})</span>` : ''}</td>
       <td class="num">${r.store_count}</td>
       <td class="num">${r.asset_count}</td>
       <td class="num">${r.avg_hpd != null ? r.avg_hpd.toFixed(2) : '—'}</td>
@@ -23889,7 +23889,7 @@ function renderBlendedStores() {
       <div class="store-hdr${!isNewStore && isStoreFlagged ? ' flagged-store' : ''}" onclick="toggleStore('${key}')">
         <div class="store-chevron" id="chev-${key}">›</div>
         <div class="store-name-cell" style="min-width:180px;padding:10px 12px;border-right:1px solid var(--gray-1)">
-          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
+          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) removed from this store's fleet (approved removals, roster drops, and pending sales)">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
           <div class="sloc">${s.region} &nbsp;·&nbsp; ${s.asset_count} units${s.insufficient_count>0 ? ' · '+s.insufficient_count+' new' : ''}</div>
           <div style="margin-top:2px">${flagPill}${storeFlagPill}</div>
         </div>
@@ -24120,7 +24120,7 @@ function renderBlendedStoresOp() {
       <div class="store-hdr${!isNewStore && isStoreFlagged ? ' flagged-store' : ''}" onclick="toggleStoreOp('${key}')">
         <div class="store-chevron" id="chevop-${key}">›</div>
         <div class="store-name-cell" style="min-width:180px;padding:10px 12px;border-right:1px solid var(--gray-1)">
-          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) already disposed via Ron's approved removals">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
+          <div class="sname">${s.store_label} — ${s.store_name} ${tierPills} ${s.disposed_count > 0 ? `<span class="badge" style="background:#0D5540;color:white;border:1px solid #083A2C;font-size:10px;margin-left:4px" title="${s.disposed_count} unit(s) removed from this store's fleet (approved removals, roster drops, and pending sales)">✓ Reduced (${s.disposed_count})</span>` : ''}</div>
           <div class="sloc">${s.region} &nbsp;·&nbsp; ${s.asset_count} units${s.insufficient_count>0 ? ' · '+s.insufficient_count+' new' : ''}</div>
           <div style="margin-top:2px">${flagPill}${storeFlagPill}</div>
         </div>
@@ -24256,6 +24256,17 @@ function collapseAll() {
       <td class="num">${removed?'—':fd(a.reading_date)}</td><td>${status}</td><td class="num"><strong>${fmt(rate)}</strong></td>
       <td style="font-size:12px;line-height:1.4">${note}</td></tr>`;
   }).join('');
+  const appr=new Set(R2_APPROVED.map(x=>x.asset));
+  const others=(RON_REMOVALS.removals||RON_REMOVALS).filter(r=>r.disposition&&!appr.has(r.asset));
+  const pendSale=r=>/sale|pending/i.test(r.disposition||'');
+  const otherHtml=others.length?`<div class="section-hdr" style="margin-top:4px"><h2>Other Fleet Reductions — Not on an Approved List</h2></div>
+  <p style="font-size:12px;color:#666;margin:0 0 10px 0">${others.length} unit(s), ${fmt(others.reduce((t,r)=>t+(r.annual_rate||0),0))}/yr, left the fleet outside the approved lists. They count toward realized savings and show as Reduced at their stores.</p>
+  <div class="table-wrap" style="margin-bottom:26px"><table><thead><tr><th>Store</th><th>Unit</th><th>Type · Mfg · Ownership</th><th class="num">Age</th><th class="num">HPD at Removal</th><th>Status</th><th class="num">Annual Savings</th><th style="min-width:260px">Note</th></tr></thead><tbody>${
+    others.map(r=>`<tr><td><strong>${r.store_label||r.store}</strong> ${r.store_name||''}</td><td><strong>#${r.asset}</strong></td><td>${r.type||''} · ${r.manufacturer||''} · ${r.ownership||''}</td>
+      <td class="num">${r.age_mo!=null?Math.round(r.age_mo)+'mo':''}</td><td class="num">${r.hpd!=null?r.hpd.toFixed(2):''}</td>
+      <td><span style="background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700">${pendSale(r)?'Reduced · pending sale':'Reduced'}</span></td>
+      <td class="num"><strong>${fmt(r.annual_rate||0)}</strong></td><td style="font-size:12px;line-height:1.4">${r.disposition}</td></tr>`).join('')
+  }</tbody></table></div>`:'';
   el.innerHTML=`<div class="section-hdr"><h2>Round 2 Approved — Removal Status</h2></div>
   <div class="alert" style="background:var(--green-pale);border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px;font-size:13px">
     Six units were approved for Round 2 removal. <strong>${remN} removed</strong> (${fmt(rem)}/yr realized) · <strong>${penN} pending</strong> (${fmt(pen)}/yr still to capture).
@@ -24266,7 +24277,7 @@ function collapseAll() {
     <div class="kpi" style="border-left:3px solid var(--green)"><div class="kpi-label">Removed</div><div class="kpi-value" style="color:var(--green)">${remN}</div><div class="kpi-sub">${fmt(rem)}/yr realized</div></div>
     <div class="kpi yellow"><div class="kpi-label">Pending</div><div class="kpi-value">${penN}</div><div class="kpi-sub">${fmt(pen)}/yr to capture</div></div>
   </div>
-  <div class="table-wrap" style="margin-bottom:26px"><table><thead><tr><th>Store</th><th>Unit</th><th>Type · Mfg · Ownership</th><th class="num">Age</th><th class="num">HPD</th><th class="num">Last Reading</th><th>Status</th><th class="num">Annual Savings</th><th style="min-width:260px">Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <div class="table-wrap" style="margin-bottom:26px"><table><thead><tr><th>Store</th><th>Unit</th><th>Type · Mfg · Ownership</th><th class="num">Age</th><th class="num">HPD</th><th class="num">Last Reading</th><th>Status</th><th class="num">Annual Savings</th><th style="min-width:260px">Note</th></tr></thead><tbody>${rows}</tbody></table></div>${otherHtml}`;
 })();
 </script>
 </body>
