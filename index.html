@@ -746,6 +746,7 @@
 
 <!-- ══════════════════ ROUND 2 CANDIDATES ══════════════════ -->
 <div id="panel-round2" class="panel">
+  <div id="r2-approved"></div>
   <div class="section-hdr"><h2>Round 2 Removal Candidates — Operational View</h2></div>
   <div class="alert" style="background:#F0F5F4;border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px">
     <strong style="color:var(--green)">Methodology (multi-filter):</strong> (1) Unit HPD &lt; 60% fleet avg triggers action. (2) Removal store must have overall avg HPD below fleet avg (3.33). (3) <strong>Lifecycle rule</strong>: Toyota units under 84 months are candidates for reallocation to stores with aging fleet — <strong>Heli manufacturer units are exempt</strong>.
@@ -1217,629 +1218,635 @@ const ANALYST_REC = {
 };
 const RON_REMOVALS = {
   "removals": [
-  {
-    "store": "1",
-    "store_name": "Galveston",
-    "region": "Region 03",
-    "asset": 380019,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.8,
-    "proj_hours": 6202.4,
-    "hpd": 3.286,
-    "cph": 6.93,
-    "annual_rate": 12093.54,
-    "adj_spend": 42965.0,
-    "flagged": false,
-    "yt_per_op_hour": 2.04,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381017,
-        "hpd": 2.31,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "3",
-    "store_name": "Brazoria",
-    "region": "Region 04",
-    "asset": 380023,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.8,
-    "proj_hours": 4954.6,
-    "hpd": 2.625,
-    "cph": 6.24,
-    "annual_rate": 12093.54,
-    "adj_spend": 30931.94,
-    "flagged": false,
-    "yt_per_op_hour": 4.34,
-    "in_our_recs": true,
-    "triggered_by": [
-      {
-        "asset": 382036,
-        "hpd": 1.22
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "4",
-    "store_name": "League City",
-    "region": "Region 03",
-    "asset": 379009,
-    "type": "8K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 86.0,
-    "proj_hours": 6746.7,
-    "hpd": 3.067,
-    "cph": 8.59,
-    "annual_rate": 15151.13,
-    "adj_spend": 57925.26,
-    "flagged": false,
-    "yt_per_op_hour": 2.91,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381061,
-        "hpd": 2.4,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "6",
-    "store_name": "Bastrop",
-    "region": "Region 08",
-    "asset": 381001,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 49.0,
-    "proj_hours": 3836.3,
-    "hpd": 3.061,
-    "cph": 5.46,
-    "annual_rate": 12093.54,
-    "adj_spend": 20962.28,
-    "flagged": false,
-    "yt_per_op_hour": 1.91,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": "Regional Manager Request",
-        "hpd": null,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true,
-    "date_in": "2022-04-29",
-    "monthly_rate": 1007.8,
-    "regional_mgr_substitute": true,
-    "original_approval": 378001,
-    "note": "Regional manager substitute — original approval was 378001"
-  },
-  {
-    "store": "11",
-    "store_name": "South Austin",
-    "region": "Region 08",
-    "asset": 381064,
-    "type": "8K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 50.2,
-    "proj_hours": 2841.3,
-    "hpd": 2.213,
-    "cph": 6.3,
-    "annual_rate": 15151.13,
-    "adj_spend": 17892.23,
-    "flagged": false,
-    "yt_per_op_hour": 1.62,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": "Regional Manager Request",
-        "hpd": null,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true,
-    "date_in": "2022-03-24",
-    "monthly_rate": 1262.59,
-    "regional_mgr_substitute": true,
-    "original_approval": 380026,
-    "note": "Regional manager substitute — original approval was 380026"
-  },
-  {
-    "store": "16",
-    "store_name": "New Braunfels",
-    "region": "Region 07",
-    "asset": 380018,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.9,
-    "proj_hours": 8087.1,
-    "hpd": 4.278,
-    "cph": 6.44,
-    "annual_rate": 12093.54,
-    "adj_spend": 52119.2,
-    "flagged": false,
-    "yt_per_op_hour": 2.61,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "17",
-    "store_name": "N Corpus Christi",
-    "region": "Region 04",
-    "asset": 380012,
-    "type": "8K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 74.2,
-    "proj_hours": 6851.4,
-    "hpd": 3.61,
-    "cph": 7.03,
-    "annual_rate": 15151.13,
-    "adj_spend": 48146.62,
-    "flagged": false,
-    "yt_per_op_hour": 2.08,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 380031,
-        "hpd": 2.29,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "19",
-    "store_name": "Midland",
-    "region": "Region 06",
-    "asset": 380035,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 74.4,
-    "proj_hours": 6372.5,
-    "hpd": 3.348,
-    "cph": 4.27,
-    "annual_rate": 12093.54,
-    "adj_spend": 27241.72,
-    "flagged": false,
-    "yt_per_op_hour": 2.82,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "20",
-    "store_name": "Victoria",
-    "region": "Region 04",
-    "asset": 378003,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 98.9,
-    "proj_hours": 8474.3,
-    "hpd": 3.35,
-    "cph": 6.59,
-    "annual_rate": 12093.54,
-    "adj_spend": 55829.32,
-    "flagged": false,
-    "yt_per_op_hour": 3.19,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "24",
-    "store_name": "Pasadena",
-    "region": "Region 03",
-    "asset": 380074,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 72.3,
-    "proj_hours": 7608.7,
-    "hpd": 4.114,
-    "cph": 6.87,
-    "annual_rate": 12093.54,
-    "adj_spend": 52294.0,
-    "flagged": false,
-    "yt_per_op_hour": 1.76,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381067,
-        "hpd": 1.69
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "27",
-    "store_name": "SE San Antonio",
-    "region": "Region 07",
-    "asset": 381037,
-    "type": "8K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 50.0,
-    "proj_hours": 3041.8,
-    "hpd": 2.378,
-    "cph": 7.3,
-    "annual_rate": 15151.13,
-    "adj_spend": 22206.34,
-    "flagged": false,
-    "yt_per_op_hour": 3.95,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "28",
-    "store_name": "Baytown",
-    "region": "Region 03",
-    "asset": 381045,
-    "type": "8K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 49.4,
-    "proj_hours": 987.3,
-    "hpd": 0.781,
-    "cph": 21.25,
-    "annual_rate": 15151.13,
-    "adj_spend": 20984.39,
-    "flagged": true,
-    "yt_per_op_hour": 11.82,
-    "in_our_recs": true,
-    "triggered_by": "self",
-    "disposed": true
-  },
-  {
-    "store": "30",
-    "store_name": "San Angelo",
-    "region": "Region 06",
-    "asset": 378020,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 96.3,
-    "proj_hours": 9936.6,
-    "hpd": 4.034,
-    "cph": 6.19,
-    "annual_rate": 12093.54,
-    "adj_spend": 61537.14,
-    "flagged": false,
-    "yt_per_op_hour": 2.17,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 384016,
-        "hpd": 1.35
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "34",
-    "store_name": "Bryan",
-    "region": "Region 01",
-    "asset": 380044,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 74.8,
-    "proj_hours": 9172.0,
-    "hpd": 4.794,
-    "cph": 5.33,
-    "annual_rate": 12093.54,
-    "adj_spend": 48901.07,
-    "flagged": false,
-    "yt_per_op_hour": 1.36,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 382019,
-        "hpd": 1.16
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "35",
-    "store_name": "Odessa",
-    "region": "Region 06",
-    "asset": 380047,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.7,
-    "proj_hours": 7663.2,
-    "hpd": 4.065,
-    "cph": 5.26,
-    "annual_rate": 12093.54,
-    "adj_spend": 40326.63,
-    "flagged": false,
-    "yt_per_op_hour": 1.95,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381072,
-        "hpd": 1.65
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "38",
-    "store_name": "Rosenberg",
-    "region": "Region 03",
-    "asset": 380021,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 72.9,
-    "proj_hours": 6771.8,
-    "hpd": 3.631,
-    "cph": 7.13,
-    "annual_rate": 12093.54,
-    "adj_spend": 48276.0,
-    "flagged": false,
-    "yt_per_op_hour": 2.54,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381047,
-        "hpd": 2.49,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "39",
-    "store_name": "Longview",
-    "region": "Region 01",
-    "asset": 378009,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 98.8,
-    "proj_hours": 9963.3,
-    "hpd": 3.942,
-    "cph": 8.65,
-    "annual_rate": 12093.54,
-    "adj_spend": 86226.94,
-    "flagged": false,
-    "yt_per_op_hour": 2.26,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381071,
-        "hpd": 2.38,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "39",
-    "store_name": "Longview",
-    "region": "Region 01",
-    "asset": 380049,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.6,
-    "proj_hours": 9706.2,
-    "hpd": 5.156,
-    "cph": 3.43,
-    "annual_rate": 12093.54,
-    "adj_spend": 33291.66,
-    "flagged": false,
-    "yt_per_op_hour": 1.73,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381071,
-        "hpd": 2.38,
-        "note": null
-      }
-    ],
-    "manual_trigger": true,
-    "disposed": true
-  },
-  {
-    "store": "49",
-    "store_name": "Tyler",
-    "region": "Region 01",
-    "asset": 380052,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 73.9,
-    "proj_hours": 7209.5,
-    "hpd": 3.814,
-    "cph": 1.94,
-    "annual_rate": 12093.54,
-    "adj_spend": 14010.92,
-    "flagged": false,
-    "yt_per_op_hour": 2.27,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 384024,
-        "hpd": 1.75
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "62",
-    "store_name": "Austin Manchaca",
-    "region": "Region 08",
-    "asset": 379003,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 86.6,
-    "proj_hours": 6489.6,
-    "hpd": 2.93,
-    "cph": 8.62,
-    "annual_rate": 12093.54,
-    "adj_spend": 55952.24,
-    "flagged": false,
-    "yt_per_op_hour": 2.79,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "98",
-    "store_name": "Cleveland",
-    "region": "Region 03",
-    "asset": 380065,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 72.9,
-    "proj_hours": 9186.7,
-    "hpd": 4.926,
-    "cph": 10.72,
-    "annual_rate": 12093.54,
-    "adj_spend": 98521.21,
-    "flagged": false,
-    "yt_per_op_hour": 2.53,
-    "in_our_recs": false,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "store": "117",
-    "store_name": "Liberty Hill",
-    "region": "Region 08",
-    "asset": 381002,
-    "type": "6K Yard Forklift",
-    "ownership": "Owned",
-    "age_mo": 50.5,
-    "proj_hours": 4088.1,
-    "hpd": 3.165,
-    "cph": 10.35,
-    "annual_rate": 12093.54,
-    "adj_spend": 42321.99,
-    "flagged": false,
-    "yt_per_op_hour": 2.7,
-    "in_our_recs": false,
-    "triggered_by": [
-      {
-        "asset": 381062,
-        "hpd": 1.26
-      },
-      {
-        "asset": 381036,
-        "hpd": 1.51
-      }
-    ],
-    "disposed": true
-  },
-  {
-    "store": "17",
-    "store_name": "N Corpus Christi",
-    "region": "Region 04",
-    "asset": 380031,
-    "type": "6K Yard Forklift",
-    "ownership": "Lease",
-    "age_mo": 74.9,
-    "proj_hours": 4384.5,
-    "hpd": 2.288,
-    "cph": 5.71,
-    "annual_rate": 0,
-    "adj_spend": 25043.86,
-    "flagged": false,
-    "yt_per_op_hour": 3.29,
-    "in_our_recs": false,
-    "note": "Lifecycle replacement — receiving 382069 from Store 109",
-    "is_lifecycle": true,
-    "triggered_by": null,
-    "disposed": true
-  },
-  {
-    "asset": 381067,
-    "store": 24,
-    "store_label": "24",
-    "store_name": "Pasadena",
-    "region": "Region 03",
-    "type": "8K Yard Forklift",
-    "manufacturer": "Heli",
-    "ownership": "Owned",
-    "age_mo": 54.6,
-    "hpd": 1.624,
-    "cph": 21.04,
-    "annual_rate": 15151.13,
-    "disposition": "Round 2 Realized — for sale"
-  },
-  {
-    "asset": 380039,
-    "store": 29,
-    "store_label": "29",
-    "store_name": "S Corpus Christi",
-    "region": "Region 04",
-    "type": "6K Yard Forklift",
-    "manufacturer": "Toyota",
-    "ownership": "Lease",
-    "age_mo": 80.0,
-    "hpd": 0.764,
-    "cph": 26.52,
-    "annual_rate": 12093.54,
-    "adj_spend": 41452.59,
-    "disposition": "Right-sizing removal — off 10/31 roster",
-    "removed_month": "2026-10"
-  },
-  {
-    "asset": 381071,
-    "store": 39,
-    "store_label": "39",
-    "store_name": "Longview",
-    "region": "Region 01",
-    "type": "8K Yard Forklift",
-    "manufacturer": "Heli",
-    "ownership": "Owned",
-    "age_mo": 56.4,
-    "hpd": 2.65,
-    "cph": 4.04,
-    "annual_rate": 15151.13,
-    "adj_spend": 16216.28,
-    "disposition": "Right-sizing removal — off 10/31 roster",
-    "removed_month": "2026-10"
-  }
-],
+    {
+      "store": "1",
+      "store_name": "Galveston",
+      "region": "Region 03",
+      "asset": 380019,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.8,
+      "proj_hours": 6202.4,
+      "hpd": 3.286,
+      "cph": 6.93,
+      "annual_rate": 12093.54,
+      "adj_spend": 42965.0,
+      "flagged": false,
+      "yt_per_op_hour": 2.04,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381017,
+          "hpd": 2.31,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "3",
+      "store_name": "Brazoria",
+      "region": "Region 04",
+      "asset": 380023,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.8,
+      "proj_hours": 4954.6,
+      "hpd": 2.625,
+      "cph": 6.24,
+      "annual_rate": 12093.54,
+      "adj_spend": 30931.94,
+      "flagged": false,
+      "yt_per_op_hour": 4.34,
+      "in_our_recs": true,
+      "triggered_by": [
+        {
+          "asset": 382036,
+          "hpd": 1.22
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "4",
+      "store_name": "League City",
+      "region": "Region 03",
+      "asset": 379009,
+      "type": "8K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 86.0,
+      "proj_hours": 6746.7,
+      "hpd": 3.067,
+      "cph": 8.59,
+      "annual_rate": 15151.13,
+      "adj_spend": 57925.26,
+      "flagged": false,
+      "yt_per_op_hour": 2.91,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381061,
+          "hpd": 2.4,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "6",
+      "store_name": "Bastrop",
+      "region": "Region 08",
+      "asset": 381001,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 49.0,
+      "proj_hours": 3836.3,
+      "hpd": 3.061,
+      "cph": 5.46,
+      "annual_rate": 12093.54,
+      "adj_spend": 20962.28,
+      "flagged": false,
+      "yt_per_op_hour": 1.91,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": "Regional Manager Request",
+          "hpd": null,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true,
+      "date_in": "2022-04-29",
+      "monthly_rate": 1007.8,
+      "regional_mgr_substitute": true,
+      "original_approval": 378001,
+      "note": "Regional manager substitute — original approval was 378001"
+    },
+    {
+      "store": "11",
+      "store_name": "South Austin",
+      "region": "Region 08",
+      "asset": 381064,
+      "type": "8K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 50.2,
+      "proj_hours": 2841.3,
+      "hpd": 2.213,
+      "cph": 6.3,
+      "annual_rate": 15151.13,
+      "adj_spend": 17892.23,
+      "flagged": false,
+      "yt_per_op_hour": 1.62,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": "Regional Manager Request",
+          "hpd": null,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true,
+      "date_in": "2022-03-24",
+      "monthly_rate": 1262.59,
+      "regional_mgr_substitute": true,
+      "original_approval": 380026,
+      "note": "Regional manager substitute — original approval was 380026"
+    },
+    {
+      "store": "16",
+      "store_name": "New Braunfels",
+      "region": "Region 07",
+      "asset": 380018,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.9,
+      "proj_hours": 8087.1,
+      "hpd": 4.278,
+      "cph": 6.44,
+      "annual_rate": 12093.54,
+      "adj_spend": 52119.2,
+      "flagged": false,
+      "yt_per_op_hour": 2.61,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "17",
+      "store_name": "N Corpus Christi",
+      "region": "Region 04",
+      "asset": 380012,
+      "type": "8K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 74.2,
+      "proj_hours": 6851.4,
+      "hpd": 3.61,
+      "cph": 7.03,
+      "annual_rate": 15151.13,
+      "adj_spend": 48146.62,
+      "flagged": false,
+      "yt_per_op_hour": 2.08,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 380031,
+          "hpd": 2.29,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "19",
+      "store_name": "Midland",
+      "region": "Region 06",
+      "asset": 380035,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 74.4,
+      "proj_hours": 6372.5,
+      "hpd": 3.348,
+      "cph": 4.27,
+      "annual_rate": 12093.54,
+      "adj_spend": 27241.72,
+      "flagged": false,
+      "yt_per_op_hour": 2.82,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "20",
+      "store_name": "Victoria",
+      "region": "Region 04",
+      "asset": 378003,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 98.9,
+      "proj_hours": 8474.3,
+      "hpd": 3.35,
+      "cph": 6.59,
+      "annual_rate": 12093.54,
+      "adj_spend": 55829.32,
+      "flagged": false,
+      "yt_per_op_hour": 3.19,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "24",
+      "store_name": "Pasadena",
+      "region": "Region 03",
+      "asset": 380074,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 72.3,
+      "proj_hours": 7608.7,
+      "hpd": 4.114,
+      "cph": 6.87,
+      "annual_rate": 12093.54,
+      "adj_spend": 52294.0,
+      "flagged": false,
+      "yt_per_op_hour": 1.76,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381067,
+          "hpd": 1.69
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "27",
+      "store_name": "SE San Antonio",
+      "region": "Region 07",
+      "asset": 381037,
+      "type": "8K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 50.0,
+      "proj_hours": 3041.8,
+      "hpd": 2.378,
+      "cph": 7.3,
+      "annual_rate": 15151.13,
+      "adj_spend": 22206.34,
+      "flagged": false,
+      "yt_per_op_hour": 3.95,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "28",
+      "store_name": "Baytown",
+      "region": "Region 03",
+      "asset": 381045,
+      "type": "8K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 49.4,
+      "proj_hours": 987.3,
+      "hpd": 0.781,
+      "cph": 21.25,
+      "annual_rate": 15151.13,
+      "adj_spend": 20984.39,
+      "flagged": true,
+      "yt_per_op_hour": 11.82,
+      "in_our_recs": true,
+      "triggered_by": "self",
+      "disposed": true
+    },
+    {
+      "store": "30",
+      "store_name": "San Angelo",
+      "region": "Region 06",
+      "asset": 378020,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 96.3,
+      "proj_hours": 9936.6,
+      "hpd": 4.034,
+      "cph": 6.19,
+      "annual_rate": 12093.54,
+      "adj_spend": 61537.14,
+      "flagged": false,
+      "yt_per_op_hour": 2.17,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 384016,
+          "hpd": 1.35
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "34",
+      "store_name": "Bryan",
+      "region": "Region 01",
+      "asset": 380044,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 74.8,
+      "proj_hours": 9172.0,
+      "hpd": 4.794,
+      "cph": 5.33,
+      "annual_rate": 12093.54,
+      "adj_spend": 48901.07,
+      "flagged": false,
+      "yt_per_op_hour": 1.36,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 382019,
+          "hpd": 1.16
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "35",
+      "store_name": "Odessa",
+      "region": "Region 06",
+      "asset": 380047,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.7,
+      "proj_hours": 7663.2,
+      "hpd": 4.065,
+      "cph": 5.26,
+      "annual_rate": 12093.54,
+      "adj_spend": 40326.63,
+      "flagged": false,
+      "yt_per_op_hour": 1.95,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381072,
+          "hpd": 1.65
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "38",
+      "store_name": "Rosenberg",
+      "region": "Region 03",
+      "asset": 380021,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 72.9,
+      "proj_hours": 6771.8,
+      "hpd": 3.631,
+      "cph": 7.13,
+      "annual_rate": 12093.54,
+      "adj_spend": 48276.0,
+      "flagged": false,
+      "yt_per_op_hour": 2.54,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381047,
+          "hpd": 2.49,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "39",
+      "store_name": "Longview",
+      "region": "Region 01",
+      "asset": 378009,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 98.8,
+      "proj_hours": 9963.3,
+      "hpd": 3.942,
+      "cph": 8.65,
+      "annual_rate": 12093.54,
+      "adj_spend": 86226.94,
+      "flagged": false,
+      "yt_per_op_hour": 2.26,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381071,
+          "hpd": 2.38,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "39",
+      "store_name": "Longview",
+      "region": "Region 01",
+      "asset": 380049,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.6,
+      "proj_hours": 9706.2,
+      "hpd": 5.156,
+      "cph": 3.43,
+      "annual_rate": 12093.54,
+      "adj_spend": 33291.66,
+      "flagged": false,
+      "yt_per_op_hour": 1.73,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381071,
+          "hpd": 2.38,
+          "note": null
+        }
+      ],
+      "manual_trigger": true,
+      "disposed": true
+    },
+    {
+      "store": "49",
+      "store_name": "Tyler",
+      "region": "Region 01",
+      "asset": 380052,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 73.9,
+      "proj_hours": 7209.5,
+      "hpd": 3.814,
+      "cph": 1.94,
+      "annual_rate": 12093.54,
+      "adj_spend": 14010.92,
+      "flagged": false,
+      "yt_per_op_hour": 2.27,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 384024,
+          "hpd": 1.75
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "62",
+      "store_name": "Austin Manchaca",
+      "region": "Region 08",
+      "asset": 379003,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 86.6,
+      "proj_hours": 6489.6,
+      "hpd": 2.93,
+      "cph": 8.62,
+      "annual_rate": 12093.54,
+      "adj_spend": 55952.24,
+      "flagged": false,
+      "yt_per_op_hour": 2.79,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "98",
+      "store_name": "Cleveland",
+      "region": "Region 03",
+      "asset": 380065,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 72.9,
+      "proj_hours": 9186.7,
+      "hpd": 4.926,
+      "cph": 10.72,
+      "annual_rate": 12093.54,
+      "adj_spend": 98521.21,
+      "flagged": false,
+      "yt_per_op_hour": 2.53,
+      "in_our_recs": false,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "store": "117",
+      "store_name": "Liberty Hill",
+      "region": "Region 08",
+      "asset": 381002,
+      "type": "6K Yard Forklift",
+      "ownership": "Owned",
+      "age_mo": 50.5,
+      "proj_hours": 4088.1,
+      "hpd": 3.165,
+      "cph": 10.35,
+      "annual_rate": 12093.54,
+      "adj_spend": 42321.99,
+      "flagged": false,
+      "yt_per_op_hour": 2.7,
+      "in_our_recs": false,
+      "triggered_by": [
+        {
+          "asset": 381062,
+          "hpd": 1.26
+        },
+        {
+          "asset": 381036,
+          "hpd": 1.51
+        }
+      ],
+      "disposed": true
+    },
+    {
+      "store": "17",
+      "store_name": "N Corpus Christi",
+      "region": "Region 04",
+      "asset": 380031,
+      "type": "6K Yard Forklift",
+      "ownership": "Lease",
+      "age_mo": 74.9,
+      "proj_hours": 4384.5,
+      "hpd": 2.288,
+      "cph": 5.71,
+      "annual_rate": 0,
+      "adj_spend": 25043.86,
+      "flagged": false,
+      "yt_per_op_hour": 3.29,
+      "in_our_recs": false,
+      "note": "Lifecycle replacement — receiving 382069 from Store 109",
+      "is_lifecycle": true,
+      "triggered_by": null,
+      "disposed": true
+    },
+    {
+      "asset": 381067,
+      "store": 24,
+      "store_label": "24",
+      "store_name": "Pasadena",
+      "region": "Region 03",
+      "type": "8K Yard Forklift",
+      "manufacturer": "Heli",
+      "ownership": "Owned",
+      "age_mo": 54.6,
+      "hpd": 1.624,
+      "cph": 21.04,
+      "annual_rate": 15151.13,
+      "disposition": "Round 2 Realized — for sale"
+    },
+    {
+      "asset": 380039,
+      "store": 29,
+      "store_label": "29",
+      "store_name": "S Corpus Christi",
+      "region": "Region 04",
+      "type": "6K Yard Forklift",
+      "manufacturer": "Toyota",
+      "ownership": "Lease",
+      "age_mo": 80.0,
+      "hpd": 0.764,
+      "cph": 26.52,
+      "annual_rate": 12093.54,
+      "adj_spend": 41452.59,
+      "disposition": "Right-sizing removal — off 10/31 roster",
+      "removed_month": "2026-10"
+    },
+    {
+      "asset": 381071,
+      "store": 39,
+      "store_label": "39",
+      "store_name": "Longview",
+      "region": "Region 01",
+      "type": "8K Yard Forklift",
+      "manufacturer": "Heli",
+      "ownership": "Owned",
+      "age_mo": 56.4,
+      "hpd": 2.65,
+      "cph": 4.04,
+      "annual_rate": 15151.13,
+      "adj_spend": 16216.28,
+      "disposition": "Right-sizing removal — off 10/31 roster",
+      "removed_month": "2026-10"
+    }
+  ],
   "total_units": 26,
-  "total_savings": 281345.83,
+  "total_savings": 323741.63,
   "overlap_with_recs": 2,
-  "avg_age": 74.5,
+  "avg_age": 71.8,
   "flagged_count": 2,
   "by_region": {
     "Region 03": {
-      "count": 6,
-      "savings": 78676.42000000001
+      "count": 7,
+      "units": 7,
+      "savings": 93827.55
     },
     "Region 04": {
-      "count": 4,
-      "savings": 39338.21
+      "count": 5,
+      "units": 5,
+      "savings": 51431.75
     },
     "Region 08": {
       "count": 4,
+      "units": 4,
       "savings": 51431.75
     },
     "Region 07": {
       "count": 2,
+      "units": 2,
       "savings": 27244.67
     },
     "Region 06": {
       "count": 3,
+      "units": 3,
       "savings": 36280.62
     },
     "Region 01": {
-      "count": 4,
-      "savings": 48374.16
+      "count": 5,
+      "units": 5,
+      "savings": 63525.29
     }
   }
 };
@@ -2197,6 +2204,7 @@ const RON_STORE_IMPACTS = [
     "proj_yt_rank": 35
   }
 ];
+const R2_APPROVED = [{"store": "61", "asset": 378016}, {"store": "115", "asset": 378032}, {"store": "29", "asset": 380039}, {"store": "103", "asset": 380016}, {"store": "117", "asset": 381036}, {"store": "15", "asset": 382059}];
 
 const HPD_TREND = [
   {
@@ -24218,6 +24226,48 @@ function collapseAll() {
   document.querySelectorAll('.store-chevron').forEach(el => el.classList.remove('open'));
 }
 
+</script>
+<script>
+(function(){
+  const el=document.getElementById('r2-approved'); if(!el||typeof R2_APPROVED==='undefined') return;
+  const A=Object.fromEntries(ASSET_DETAIL.map(a=>[a.asset,a])), R=Object.fromEntries((RON_REMOVALS.removals||RON_REMOVALS).map(r=>[r.asset,r]));
+  const S=Object.fromEntries(STORE_SUMMARY.map(s=>[s.store_label,s]));
+  const inRecs=new Set(); STORE_SUMMARY.forEach(s=>((s.removal_impact||{}).removals||[]).forEach(r=>inRecs.add(r.asset)));
+  const small=t=>/(^|\D)(3K|4K|6K)/.test(t), large=t=>/(^|\D)(8K|10K)/.test(t);
+  const fmt=n=>'$'+Math.round(n).toLocaleString('en-US'); const fd=d=>d?new Date(d+'T00:00:00').toLocaleDateString('en-US'):'';
+  let rem=0,remN=0,pen=0,penN=0;
+  const rows=R2_APPROVED.map(x=>{
+    const a=A[x.asset], r=R[x.asset], u=a||r||{}; const removed=!!r&&!a;
+    const rate=u.annual_rate||0; if(removed){rem+=rate;remN++;}else{pen+=rate;penN++;}
+    const name=(S[x.store]||{}).store_name||u.store_name||'';
+    let note='';
+    if(!removed&&a){
+      const rest=ASSET_DETAIL.filter(z=>z.store_label===x.store&&z.asset!==x.asset);
+      const ns=rest.filter(z=>small(z.type)).length, nl=rest.filter(z=>large(z.type)).length;
+      if(ns<2||nl<1) note=`Removal leaves ${name} below the minimum fleet (2 small + 1 large): ${nl<1?'no 8K/10K remains':'fewer than two 3K–6K remain'}.`;
+      else if(inRecs.has(x.asset)) note='Also in the current Round 2 recommendations.';
+    }
+    if(removed) note=r.disposition||'Removed';
+    const status=removed?'<span style="background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700">Removed</span>'
+                        :'<span style="background:var(--yellow-light);color:#6B6200;padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;border:1px solid var(--yellow)">Pending</span>';
+    const own=(u.ownership||'').replace('Lease','Lease');
+    return `<tr><td><strong>${x.store}</strong> ${name}</td><td><strong>#${x.asset}</strong></td><td>${u.type||''} · ${u.manufacturer||''} · ${own}</td>
+      <td class="num">${u.age_mo!=null?Math.round(u.age_mo)+'mo':''}</td><td class="num">${u.hpd!=null?u.hpd.toFixed(2):''}</td>
+      <td class="num">${removed?'—':fd(a.reading_date)}</td><td>${status}</td><td class="num"><strong>${fmt(rate)}</strong></td>
+      <td style="font-size:12px;line-height:1.4">${note}</td></tr>`;
+  }).join('');
+  el.innerHTML=`<div class="section-hdr"><h2>Round 2 Approved — Removal Status</h2></div>
+  <div class="alert" style="background:var(--green-pale);border-left:4px solid var(--green);padding:12px 16px;margin-bottom:14px;font-size:13px">
+    Six units were approved for Round 2 removal. <strong>${remN} removed</strong> (${fmt(rem)}/yr realized) · <strong>${penN} pending</strong> (${fmt(pen)}/yr still to capture).
+    Status is read from the current roster: a unit shows Removed once it leaves the roster. Hours current as of ${fd((typeof BENCHMARKS!=='undefined'&&BENCHMARKS.data_as_of)||'')}.
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Approved</div><div class="kpi-value">${R2_APPROVED.length}</div><div class="kpi-sub">${fmt(rem+pen)}/yr total</div></div>
+    <div class="kpi" style="border-left:3px solid var(--green)"><div class="kpi-label">Removed</div><div class="kpi-value" style="color:var(--green)">${remN}</div><div class="kpi-sub">${fmt(rem)}/yr realized</div></div>
+    <div class="kpi yellow"><div class="kpi-label">Pending</div><div class="kpi-value">${penN}</div><div class="kpi-sub">${fmt(pen)}/yr to capture</div></div>
+  </div>
+  <div class="table-wrap" style="margin-bottom:26px"><table><thead><tr><th>Store</th><th>Unit</th><th>Type · Mfg · Ownership</th><th class="num">Age</th><th class="num">HPD</th><th class="num">Last Reading</th><th>Status</th><th class="num">Annual Savings</th><th style="min-width:260px">Note</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+})();
 </script>
 </body>
 </html>
